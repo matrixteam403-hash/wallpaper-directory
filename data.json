@@ -1,0 +1,352 @@
+[
+  {
+    "name": "Wallhaven",
+    "url": "https://wallhaven.cc",
+    "description": "فیلتر دقیق رزولوشن، نسبت تصویر و رنگ؛ مناسب سبک‌های متنوع.",
+    "platform": "دسکتاپ، موبایل، اولتراواید",
+    "category": "general"
+  },
+  {
+    "name": "4K Wallpapers",
+    "url": "https://4kwallpapers.com",
+    "description": "مجموعه به‌روز والپیپرهای طبیعت، بازی، مینیمال و گوشی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "Wallpaper Abyss",
+    "url": "https://wall.alphacoders.com",
+    "description": "آرشیو دسته‌بندی‌شده فیلم، انیمه، گیم و فانتزی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "HDQWalls",
+    "url": "https://hdqwalls.com",
+    "description": "مجموعه موضوعی تصاویر با گزینه‌های مختلف اندازه.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "UHDPaper",
+    "url": "https://uhdpaper.com",
+    "description": "دیجیتال‌آرت، انیمه، بازی و مناظر سینمایی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "WallpaperFlare",
+    "url": "https://www.wallpaperflare.com",
+    "description": "آرشیو گسترده در سبک‌های طبیعت، فضا، انیمه و بازی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "WallpapersCraft",
+    "url": "https://wallpaperscraft.com",
+    "description": "انتخاب والپیپر بر اساس دسته‌بندی و اندازه صفحه.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "Wallspic",
+    "url": "https://wallspic.com",
+    "description": "گالری موضوعی با ابعاد مناسب موبایل و نمایشگر.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "WallsCloud",
+    "url": "https://wallscloud.net/en",
+    "description": "مجموعه‌ای از تصاویر طبیعت، مینیمال و هنر دیجیتال.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "GoodFon",
+    "url": "https://www.goodfon.com",
+    "description": "آرشیو کاربرمحور با دسته‌بندی‌های متنوع.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "HDWallpapers.in",
+    "url": "https://www.hdwallpapers.in",
+    "description": "آرشیو تصاویر طبیعت، خودرو، فیلم و طرح‌های گرافیکی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "XtraFondos",
+    "url": "https://www.xtrafondos.com/en",
+    "description": "والپیپرهای افقی و عمودی در سبک‌های مختلف.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "WallpaperFeed",
+    "url": "https://wallpaperfeed.com",
+    "description": "مجموعه والپیپر با دسته‌بندی موضوع و نسبت تصویر.",
+    "platform": "دسکتاپ، موبایل، اولتراواید",
+    "category": "general"
+  },
+  {
+    "name": "WallnestHD",
+    "url": "https://wallnesthd.com",
+    "description": "مجموعه‌ای منتخب از تصاویر و منابع مختلف.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "WallpaperCave",
+    "url": "https://wallpapercave.com",
+    "description": "کلکسیون‌های موضوعی و کاربرمحور برای فیلم، بازی و سبک‌های خاص.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "Pixground",
+    "url": "https://www.pixground.com",
+    "description": "والپیپرهای دیجیتال‌آرت، انیمه و طرح‌های مدرن.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "Zedge",
+    "url": "https://www.zedge.net/wallpapers",
+    "description": "والپیپرهای موبایل و طرح‌های هنری؛ برخی محتواها ممکن است پولی باشند.",
+    "platform": "موبایل",
+    "category": "general"
+  },
+  {
+    "name": "Unsplash",
+    "url": "https://unsplash.com/wallpapers",
+    "description": "عکس‌های طبیعت، معماری و مینیمال؛ برخی تصاویر Unsplash+ پولی هستند.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Pexels",
+    "url": "https://www.pexels.com/search/4k%20wallpaper/",
+    "description": "عکس‌های باکیفیت با امکان جست‌وجوی موضوعی و جهت تصویر.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "StockSnap.io",
+    "url": "https://stocksnap.io",
+    "description": "عکاسی، بافت و تصاویر انتزاعی برای پس‌زمینه.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "picjumbo",
+    "url": "https://picjumbo.com",
+    "description": "تصاویر عکاسی از سفر، طبیعت و سبک زندگی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Simple Desktops",
+    "url": "https://simpledesktops.com",
+    "description": "آثار مینیمال و هندسی برای محیط کار خلوت.",
+    "platform": "دسکتاپ",
+    "category": "minimal"
+  },
+  {
+    "name": "WallWidgy",
+    "url": "https://www.wallwidgy.app",
+    "description": "گالری مینیمال و هنری با گزینه‌های جست‌وجو.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "minimal"
+  },
+  {
+    "name": "Wallpapers Clan",
+    "url": "https://wallpapers-clan.com",
+    "description": "طرح‌های زیبایی‌شناختی، پاستلی، دارک و کارتونی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "minimal"
+  },
+  {
+    "name": "Basic Apple Guy",
+    "url": "https://basicappleguy.com",
+    "description": "طرح‌های مستقل الهام‌گرفته از اپل و والپیپرهای اختصاصی.",
+    "platform": "دسکتاپ، موبایل، تبلت",
+    "category": "minimal"
+  },
+  {
+    "name": "Wallpapers Central",
+    "url": "https://wallpapers.ispazio.net",
+    "description": "آثار طراحان با تمرکز بر موبایل، تبلت و دسکتاپ.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "minimal"
+  },
+  {
+    "name": "Facets",
+    "url": "https://facets.la",
+    "description": "مجموعه آثار هندسی و انتزاعی هنرمند Justin Maller.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "minimal"
+  },
+  {
+    "name": "Desktopography",
+    "url": "https://desktopography.net",
+    "description": "پروژه هنری با ترکیب مناظر طبیعی و گرافیک.",
+    "platform": "دسکتاپ",
+    "category": "minimal"
+  },
+  {
+    "name": "PhWalls",
+    "url": "https://phwalls.com",
+    "description": "آرشیو والپیپرهای پیش‌فرض گوشی‌ها و سیستم‌عامل‌ها.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "AppleWalls",
+    "url": "https://applewalls.com/en/apple-wallpapers",
+    "description": "مجموعه والپیپرهای مرتبط با دستگاه‌ها و سیستم‌عامل‌های اپل.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "WallpaperHub",
+    "url": "https://www.wallpaperhub.app",
+    "description": "تصاویر مرتبط با ویندوز، سرفیس، ایکس‌باکس و Bing.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "Microsoft Design",
+    "url": "https://microsoft.design/wallpapers/",
+    "description": "والپیپرهای منتشرشده توسط تیم طراحی مایکروسافت.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "Peapix",
+    "url": "https://peapix.com",
+    "description": "آرشیو تصاویر روزانه و مجموعه‌های تصویری.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "Ultra Wide Wallpapers",
+    "url": "https://ultrawidewallpapers.net",
+    "description": "مجموعه مخصوص نمایشگرهای عریض و فوق‌عریض.",
+    "platform": "اولتراواید، دسکتاپ",
+    "category": "wide"
+  },
+  {
+    "name": "Dual Monitor Backgrounds",
+    "url": "https://www.dualmonitorbackgrounds.com",
+    "description": "والپیپرهای عریض برای چیدمان دو مانیتور.",
+    "platform": "دو مانیتوره",
+    "category": "wide"
+  },
+  {
+    "name": "Anime-Pictures",
+    "url": "https://anime-pictures.net",
+    "description": "آرشیو تصاویر انیمه با ابزارهای جست‌وجو و دسته‌بندی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "gaming"
+  },
+  {
+    "name": "Studio Ghibli",
+    "url": "https://www.ghibli.jp/works/",
+    "description": "آرشیو رسمی آثار استودیو گیبلی و تصاویر منتخب فیلم‌ها.",
+    "platform": "دسکتاپ",
+    "category": "gaming"
+  },
+  {
+    "name": "Xbox Wallpapers",
+    "url": "https://www.xbox.com/en-us/wallpapers/",
+    "description": "گالری رسمی تصاویر مرتبط با ایکس‌باکس و بازی‌ها.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "gaming"
+  },
+  {
+    "name": "WSupercars",
+    "url": "https://www.wsupercars.com/wallpapers/",
+    "description": "تصاویر خودروها، سوپراسپرت‌ها و طرح‌های مفهومی.",
+    "platform": "دسکتاپ، موبایل، اولتراواید",
+    "category": "gaming"
+  },
+  {
+    "name": "NASA Image Library",
+    "url": "https://images.nasa.gov",
+    "description": "عکس‌های مأموریت‌ها، سیارات و تصاویر فضایی ناسا.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "James Webb Telescope",
+    "url": "https://science.nasa.gov/mission/webb/",
+    "description": "تصاویر و محتوای مربوط به تلسکوپ فضایی جیمز وب.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "ESO Wallpapers",
+    "url": "https://www.eso.org/public/images/archive/wallpapers/",
+    "description": "تصاویر نجومی و آسمان شب از رصدخانه جنوبی اروپا.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "Google Earth View",
+    "url": "https://earthview.withgoogle.com",
+    "description": "تصاویر منتخب ماهواره‌ای و بافت‌های طبیعی زمین.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "The Met Collection",
+    "url": "https://www.metmuseum.org/art/collection",
+    "description": "آثار هنری موزه؛ مجوز و وضعیت Open Access هر اثر را بررسی کنید.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "Art Institute of Chicago",
+    "url": "https://www.artic.edu/collection",
+    "description": "آرشیو آثار هنری؛ اطلاعات مجوز و دانلود هر اثر را بررسی کنید.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "MoeWalls",
+    "url": "https://moewalls.com",
+    "description": "والپیپرهای متحرک در سبک انیمه، گیم و فانتزی.",
+    "platform": "دسکتاپ",
+    "category": "live"
+  },
+  {
+    "name": "MotionBGs",
+    "url": "https://motionbgs.com",
+    "description": "تصاویر پس‌زمینه متحرک در سبک‌های متنوع.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "live"
+  },
+  {
+    "name": "MyLiveWallpapers",
+    "url": "https://mylivewallpapers.com",
+    "description": "گالری والپیپرهای متحرک و موضوعات گوناگون.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "live"
+  },
+  {
+    "name": "WallpaperWaifu",
+    "url": "https://wallpaperwaifu.com",
+    "description": "والپیپرهای متحرک در سبک انیمه، بازی و خودرو.",
+    "platform": "دسکتاپ",
+    "category": "live"
+  },
+  {
+    "name": "DesktopHut",
+    "url": "https://www.desktophut.com",
+    "description": "گالری والپیپرهای متحرک با موضوعات مختلف.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "live"
+  }
+]
