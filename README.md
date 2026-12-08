@@ -1,6 +1,6 @@
 # وال‌گالری | Wall Gallery
 
-![بنر وال‌گالری؛ منظره کوهستانی آبی](hero.jpg)
+![نمایی از سایت وال‌گالری](screenshot.png)
 
 ### [مشاهده سایت وال‌گالری ↗](https://matrixteam403-hash.github.io/wallpaper-directory/)
 
