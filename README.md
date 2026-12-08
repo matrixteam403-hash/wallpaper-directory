@@ -20,7 +20,7 @@ python3 -m http.server 8000
 
 ## ویرایش داده‌ها
 
-داده‌ها در `data.json` نگهداری می‌شوند و برای پشتیبانی از اجرای مستقیم در HTML نیز جاسازی شده‌اند. بعد از ویرایش JSON، `python3 scripts/sync.py` را اجرا کنید. سپس `python3 -m unittest discover -s tests` را اجرا کنید.
+داده‌ها در `data.json` نگهداری می‌شوند و برای پشتیبانی از اجرای مستقیم در HTML نیز جاسازی شده‌اند. بعد از ویرایش JSON، `python3 scripts/sync.py` را اجرا کنید. توضیح‌های انگلیسی در آرایه `descriptionsEN` در HTML و به ترتیب داده‌ها قرار دارند و هنگام افزودن یا جابه‌جایی موارد باید همگام شوند. تصویر `hero.jpg` نیز برای نمایش بنر در کنار HTML لازم است. سپس `python3 -m unittest discover -s tests` را اجرا کنید.
 
 ## انتشار با GitHub Pages
 
