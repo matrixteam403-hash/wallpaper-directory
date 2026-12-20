@@ -211,6 +211,19 @@ html[dir=ltr] .filters-fade[data-overflow=true]::after{background:linear-gradien
 @media(hover:hover){.card:hover::before{opacity:1}}
 .card:focus-within::before{opacity:1}
 .card-head{display:flex;align-items:center;gap:12px;min-width:0}
+.card-thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;margin:-4px 0 2px;padding:0;border:1px solid #233750;border-radius:12px;overflow:hidden;background:linear-gradient(110deg,#0d1a2b 20%,#13243a 40%,#0d1a2b 60%) 0 0/200% 100%;animation:shimmer 1.6s linear infinite}
+.card-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .35s ease,transform .25s ease;background:#0b1523}
+.card-thumb img.loaded{opacity:1}
+.card-thumb.loaded{animation:none;background:#0b1523}
+@media(hover:hover){.card-thumb:hover img{transform:scale(1.03)}}
+.card-thumb:focus-visible{outline:2px solid #9fd2ff;outline-offset:3px}
+.card-thumb .thumb-zoom{position:absolute;inset-inline-end:8px;bottom:8px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(7,17,31,.78);border:1px solid #35516f;color:#cfe6ff;pointer-events:none;opacity:0;transition:opacity .2s}
+.card-thumb:hover .thumb-zoom,.card-thumb:focus-visible .thumb-zoom{opacity:1}
+.card-thumb .thumb-zoom svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thumb-fallback{display:none;place-items:center;color:#5f7d9d;font:800 22px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:.04em}
+.card-thumb.no-image{animation:none;background:linear-gradient(150deg,#122034,#0d1826);border-style:dashed}
+.card-thumb.no-image .thumb-fallback{display:grid}
+.card-thumb.no-image img,.card-thumb.no-image .thumb-zoom{display:none}
 .card-links{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;flex:none}
 .card-links a{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid transparent;color:#8fb0d0;transition:color .18s,background .18s,border-color .18s}
 .card-links a:hover{color:#dcefff;background:#16273e;border-color:#2f4763}
@@ -273,6 +286,26 @@ html[dir=ltr] .titles{text-align:left}
 .footer a:hover{color:#bcdcff;text-decoration:underline}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,14px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s;background:#cfe8ff;color:#071a30;padding:10px 18px;border-radius:12px;z-index:60;font-size:12.5px;font-weight:600;max-width:calc(100vw - 32px);box-shadow:0 16px 34px -12px rgba(0,0,0,.7)}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+.lightbox{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:16px;background:rgba(4,8,14,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lightbox[hidden]{display:none}
+.lightbox-bar{display:flex;align-items:center;gap:10px;color:#e7f2ff;min-width:0}
+.lightbox-title{font-weight:800;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lightbox-host{color:#8fa8c2;font-size:11.5px;direction:ltr;unicode-bidi:isolate}
+.lightbox-close{margin-inline-start:auto;display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:11px;border:1px solid #2f4763;background:#101d2e;color:#dceeff}
+.lightbox-close:hover{border-color:var(--blue);background:#16273e}
+.lightbox-close svg,.lightbox-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lightbox-stage{display:grid;place-items:center;min-height:0;position:relative}
+.lightbox-stage img{max-width:100%;max-height:100%;border-radius:14px;border:1px solid #2b4260;background:#0b1523;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #2f4763;background:rgba(12,24,40,.85);color:#dceeff}
+.lightbox-nav:hover{border-color:var(--blue);background:#16273e}
+.lightbox-prev{inset-inline-start:8px}
+.lightbox-next{inset-inline-end:8px}
+html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scaleX(-1)}
+.lightbox-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9fb6cf;font-size:12px}
+.lightbox-foot a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;background:linear-gradient(180deg,#9bd3ff,#70b9ff);color:#06182c;font-weight:700}
+.lightbox-count{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.lightbox{padding:10px;gap:8px}.lightbox-nav{width:38px;height:38px}.lightbox-stage img{border-radius:10px}}
 
 @media(max-width:1240px){
   .toolbar{grid-template-columns:1fr}
@@ -474,6 +507,24 @@ html[dir=ltr] .titles{text-align:left}
   </div>
 </footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <div class="lightbox-bar">
+    <span class="lightbox-title" id="lightbox-title"></span>
+    <span class="lightbox-host" id="lightbox-host"></span>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="lightbox-stage">
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="تصویر قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <img id="lightbox-img" alt="" width="480" height="300">
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="تصویر بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="lightbox-foot">
+    <span class="lightbox-count" id="lightbox-count"></span>
+    <span id="lightbox-hint"></span>
+    <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer"><span id="lightbox-visit">ورود به سایت</span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a>
+  </div>
+</div>
 
 <script>
 const DATA = [
@@ -920,6 +971,13 @@ const translations = {
     search: 'جست‌وجو در نام، سبک یا دستگاه…',
     searchAria: 'جست‌وجو در سایت‌ها',
     searchClear: 'پاک کردن جست‌وجو',
+    closeLabel: 'بستن',
+    prevLabel: 'تصویر قبلی',
+    nextLabel: 'تصویر بعدی',
+    previewLabel: 'بزرگ‌نمایی تصویر',
+    previewHint: 'با کلیدهای ← → جابه‌جا شوید و با Esc ببندید.',
+    previewCount: (i, n) => `تصویر ${num(i)} از ${num(n)}`,
+    previewNone: 'برای این سایت تصویر پیش‌نمایش نداریم.',
     shortcutHint: 'کلید / روی صفحه‌کلید',
     visit: 'ورود به سایت',
     copy: 'کپی لینک',
@@ -938,7 +996,7 @@ const translations = {
     metaFree: 'بدون نیاز به ثبت‌نام برای مرور',
     metaLang: 'رابط فارسی و انگلیسی',
     metaDevices: 'موبایل، دسکتاپ و اولتراواید',
-    guideLead: 'سه قدم کوتاه تا انتخاب یک والپیپر مناسب: پیدا کن، مقایسه کن و با آگاهی دانلود کن.',
+    guideLead: 'سه قدم کوتاه تا انتخاب یک والپیپر مناسب: پیدا کن، مقایسه کن و با آگاهی دانلود کن. پیش‌نمایش هر سایت را باز کن، چند گزینه را ببین و بعد به سایت اصلی برو.',
     sortLabel: 'مرتب‌سازی',
     sortDefault: 'پیش‌فرض',
     sortName: 'نام (الفبا)',
@@ -995,6 +1053,13 @@ const translations = {
     search: 'Search names, styles or devices…',
     searchAria: 'Search sites',
     searchClear: 'Clear search',
+    closeLabel: 'Close',
+    prevLabel: 'Previous image',
+    nextLabel: 'Next image',
+    previewLabel: 'Enlarge preview',
+    previewHint: 'Use the arrow keys to move and Esc to close.',
+    previewCount: (i, n) => `Image ${i} of ${n}`,
+    previewNone: 'No preview image for this site.',
     shortcutHint: 'Press / on the keyboard',
     visit: 'Visit site',
     copy: 'Copy link',
@@ -1013,7 +1078,7 @@ const translations = {
     metaFree: 'Browse without signing up',
     metaLang: 'Persian and English interface',
     metaDevices: 'Phone, desktop and ultrawide',
-    guideLead: 'Three short steps to a good wallpaper: find it, compare it, download it with care.',
+    guideLead: 'Three short steps to a good wallpaper: find it, compare it, download it with care. Open a site preview, compare a few, then go to the source.',
     sortLabel: 'Sort',
     sortDefault: 'Default',
     sortName: 'Name (A–Z)',
@@ -1049,7 +1114,41 @@ const norm = s => String(s).toLowerCase()
   .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
   .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
 
+const THUMBS = {
+  'anime-pictures.net': 1,
+  'applewalls.com': 1,
+  'artic.edu': 1,
+  'basicappleguy.com': 1,
+  'desktophut.com': 1,
+  'eso.org': 1,
+  'facets.la': 1,
+  'ghibli.jp': 1,
+  'goodfon.com': 1,
+  'images.nasa.gov': 1,
+  'microsoft.design': 1,
+  'moewalls.com': 1,
+  'motionbgs.com': 1,
+  'peapix.com': 1,
+  'phwalls.com': 1,
+  'science.nasa.gov': 1,
+  'ultrawidewallpapers.net': 1,
+  'unsplash.com': 1,
+  'wallhaven.cc': 1,
+  'wallpapercave.com': 1,
+  'wallpaperfeed.com': 1,
+  'wallpaperhub.app': 1,
+  'wallpapers-clan.com': 1,
+  'wallpapers.ispazio.net': 1,
+  'wallpaperscraft.com': 1,
+  'wallpaperwaifu.com': 1,
+  'wallscloud.net': 1,
+  'wallspic.com': 1,
+  'xbox.com': 1,
+  'zedge.net': 1
+};
+
 let category = 'all', query = '', lang = 'fa', sortBy = 'default';
+let visibleItems = [], previewIndex = -1, previewOpener = null;
 try { if (localStorage.getItem('wallgallery-language') === 'en') lang = 'en'; } catch (e) {}
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
@@ -1121,9 +1220,16 @@ function render() {
   const count = $('#count');
   count.textContent = t.count(result.length);
 
-  $('#grid').innerHTML = result.length ? result.map(x => {
+  visibleItems = result;
+  $('#grid').innerHTML = result.length ? result.map((x, i) => {
     const domain = domainOf(x.url);
+    const hasThumb = !!THUMBS[domain];
     return `<article class="card">
+      <button class="card-thumb${hasThumb ? '' : ' no-image'}" type="button" data-preview="${i}" aria-label="${esc(t.previewLabel)}: ${esc(x.name)}">
+        <span class="thumb-fallback" aria-hidden="true">${esc(x.name.slice(0, 2).toUpperCase())}</span>
+        ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="" width="480" height="300" loading="lazy" decoding="async">` : ''}
+        <span class="thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6m6 9-3.5-3.5"/></svg></span>
+      </button>
       <div class="card-head">
         <div class="logo" aria-hidden="true">${esc(x.name.slice(0, 2).toUpperCase())}</div>
         <div class="titles"><h3>${highlight(x.name, terms, rawTerms)}</h3><small dir="ltr">${highlight(domain, terms, rawTerms)}</small></div>
@@ -1180,6 +1286,7 @@ function setLanguage() {
   $('#live-total').textContent = num(ITEMS.filter(x => x.category === 'live').length);
   renderFilters();
   render();
+  applyLightboxText();
 }
 
 function updateFade() {
@@ -1202,8 +1309,17 @@ $('#filters').addEventListener('click', e => {
   renderFilters();
   updateFade();
   const chip = $(`#filters [data-category="${category}"]`);
-  if (chip) chip.focus({preventScroll: true});
-  else $('#filters').focus({preventScroll: true});
+  if (chip) {
+    chip.focus({preventScroll: true});
+    // Center the active chip inside the horizontal filter strip (works in RTL too).
+    const box = $('#filters');
+    const b = box.getBoundingClientRect(), c = chip.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(box).paddingInlineStart) || 0;
+    if (c.left < b.left + pad || c.right > b.right - pad) {
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      box.scrollTo({left: box.scrollLeft + (c.left - b.left) - (box.clientWidth - c.width) / 2, behavior: smooth ? 'smooth' : 'auto'});
+    }
+  } else $('#filters').focus({preventScroll: true});
   render();
 });
 
@@ -1242,6 +1358,7 @@ $('#jump-top').addEventListener('click', () => window.scrollTo({top: 0, behavior
 $('#sort').addEventListener('change', e => { sortBy = e.target.value; render(); });
 
 document.addEventListener('keydown', e => {
+  if (!$('#lightbox').hidden) return;
   const tag = (e.target.tagName || '').toLowerCase();
   const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable;
   if (e.key === '/' && !typing) { e.preventDefault(); $('#search').focus(); }
@@ -1253,8 +1370,83 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function thumbLoaded(img) { img.classList.add('loaded'); const box = img.closest('.card-thumb'); if (box) box.classList.add('loaded'); }
+$('#grid').addEventListener('load', e => { if (e.target.tagName === 'IMG') thumbLoaded(e.target); }, true);
+$('#grid').addEventListener('error', e => { if (e.target.tagName === 'IMG') { const box = e.target.closest('.card-thumb'); if (box) box.classList.add('no-image'); } }, true);
+
+function openPreview(i, opener) {
+  if (!visibleItems.length) return;
+  previewIndex = (i + visibleItems.length) % visibleItems.length;
+  if (opener) previewOpener = opener;
+  const x = visibleItems[previewIndex], domain = domainOf(x.url), t = translations[lang];
+  const box = $('#lightbox'), img = $('#lightbox-img');
+  $('#lightbox-title').textContent = x.name;
+  $('#lightbox-host').textContent = domain;
+  $('#lightbox-count').textContent = t.previewCount(previewIndex + 1, visibleItems.length);
+  $('#lightbox-link').href = x.url;
+  $('#lightbox-link').setAttribute('aria-label', `${t.visit}: ${x.name}`);
+  if (THUMBS[domain]) {
+    img.hidden = false;
+    img.alt = `${t.previewLabel}: ${x.name}`;
+    img.src = `thumbs/${domain}.webp`;
+  } else {
+    img.hidden = true;
+    img.removeAttribute('src');
+    img.alt = '';
+    $('#lightbox-count').textContent = t.previewNone;
+  }
+  if (box.hidden) {
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    $('#lightbox-close').focus();
+  }
+}
+
+function closePreview() {
+  const box = $('#lightbox');
+  if (box.hidden) return;
+  box.hidden = true;
+  document.documentElement.style.overflow = '';
+  previewIndex = -1;
+  if (previewOpener) previewOpener.focus();
+  previewOpener = null;
+}
+
+function applyLightboxText() {
+  const t = translations[lang];
+  $('#lightbox-close').setAttribute('aria-label', t.closeLabel);
+  $('#lightbox-prev').setAttribute('aria-label', t.prevLabel);
+  $('#lightbox-next').setAttribute('aria-label', t.nextLabel);
+  $('#lightbox-hint').textContent = t.previewHint;
+  $('#lightbox-visit').textContent = t.visit;
+  if (previewIndex >= 0) openPreview(previewIndex);
+}
+$('#lightbox-close').addEventListener('click', closePreview);
+$('#lightbox-prev').addEventListener('click', () => openPreview(previewIndex - 1));
+$('#lightbox-next').addEventListener('click', () => openPreview(previewIndex + 1));
+$('#lightbox').addEventListener('click', e => {
+  const stage = e.target.closest('.lightbox-stage');
+  if (e.target === $('#lightbox') || (stage && e.target === stage)) closePreview();
+});
+$('#lightbox').addEventListener('keydown', e => {
+  const rtl = document.documentElement.dir === 'rtl';
+  if (e.key === 'Escape') { e.preventDefault(); closePreview(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); openPreview(previewIndex + (rtl ? -1 : 1)); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); openPreview(previewIndex + (rtl ? 1 : -1)); }
+  else if (e.key === 'Home') { e.preventDefault(); openPreview(0); }
+  else if (e.key === 'End') { e.preventDefault(); openPreview(visibleItems.length - 1); }
+  else if (e.key === 'Tab') {
+    const focusables = [...$('#lightbox').querySelectorAll('button,a')].filter(el => !el.hidden && el.offsetParent !== null);
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
 let timer;
 document.addEventListener('click', async e => {
+  const thumb = e.target.closest('[data-preview]');
+  if (thumb) { openPreview(Number(thumb.dataset.preview), thumb); return; }
   const clear = e.target.closest('[data-clear]');
   if (clear) {
     category = 'all';

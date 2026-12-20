@@ -24,6 +24,12 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('noopener noreferrer',html)
         self.assertIn('شرایط ثبت‌نام',html)
         self.assertTrue((ROOT/'icon.svg').exists())
+        thumbs=re.search(r'const THUMBS = \{(.*?)\};',html,re.S).group(1)
+        hosts=re.findall(r"'([^']+)': 1",thumbs)
+        self.assertTrue(hosts)
+        for host in hosts:
+            self.assertTrue((ROOT/'thumbs'/f'{host}.webp').exists(),host)
+        self.assertEqual(html.count('const THUMBS = {'),1)
     def test_search_and_shortcuts(self):
         html=(ROOT/'index.html').read_text()
         self.assertIn("e.key === '/'",html)
