@@ -153,7 +153,15 @@ html[lang=en] .hero h1{line-height:1.12;letter-spacing:-.02em}
 .notice{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 18px;border:1px solid rgba(255,196,92,.42);border-radius:16px;background:linear-gradient(180deg,rgba(255,190,80,.12),rgba(255,190,80,.055));color:#f3d9a4;font-size:12.5px;line-height:2}
 .notice svg{width:20px;height:20px;flex:none;margin-top:3px;color:#ffc861}
 .notice strong{color:#ffe2ad;font-weight:800}
-.card.broken{border-color:rgba(255,196,92,.5);background:linear-gradient(160deg,#23180b,#161005 70%)}
+.card.broken{border-color:rgba(255,196,92,.5);background:linear-gradient(160deg,#23180b,#161005 70%);transition:transform .2s,border-color .2s,box-shadow .2s,background .35s ease,border-color .35s ease}
+@media(prefers-reduced-motion:no-preference){
+  .card.broken .broken-note{animation:broken-in .45s ease both}
+  @keyframes broken-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+.top-badge{position:absolute;inset-block-start:8px;inset-inline-end:8px;z-index:1;pointer-events:none}
+.visits{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#ffd27a;background:rgba(255,190,80,.12);border:1px solid rgba(255,196,92,.4);border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.visits svg{width:11px;height:11px;fill:currentColor;stroke:none}
+.badge.top{border-color:rgba(255,196,92,.5);background:rgba(255,190,80,.16);color:#ffe2ad}
 .card.broken .card-thumb{display:none}
 .broken-note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid rgba(255,196,92,.42);border-radius:12px;background:rgba(255,190,80,.1);color:#f3d9a4;font-size:12px;line-height:1.9;margin:0}
 .broken-note svg{width:17px;height:17px;flex:none;margin-top:3px;color:#ffc861}
@@ -198,6 +206,14 @@ html[lang=en] .hero h1{line-height:1.12;letter-spacing:-.02em}
 .jump-top:hover{border-color:#4f7fb5;color:#e4f1ff}
 .jump-top svg{width:15px;height:15px;flex:none}
 .results-bar .count{margin:0}
+.bar-right{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.quick{display:inline-flex;gap:2px;padding:3px;border:1px solid #2a405a;border-radius:10px;background:#0d1827}
+.quick-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:8px;background:none;color:#9db0c6;padding:5px 10px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.quick-btn:hover{color:#e4f1ff;background:#132238}
+.quick-btn[aria-pressed=true]{background:#1e3a5c;border-color:#3d6a9c;color:#e4f1ff}
+.quick-btn .n{font-size:10.5px;opacity:.8;font-variant-numeric:tabular-nums}
+.quick-btn[disabled]{opacity:.45;cursor:default}
+.quick-btn[disabled]:hover{background:none;color:#9db0c6}
 .sort{display:inline-flex;align-items:center;gap:8px;color:#9db0c6;font-size:12.5px}
 .sort select{height:36px;padding:0 10px;border:1px solid #2a405a;border-radius:9px;background:#0d1827;color:#dbe9f8;font-size:12.5px;cursor:pointer}
 .sort select:hover{border-color:#4f7fb5}
@@ -497,13 +513,21 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
     </div>
     <div class="results-bar">
       <p class="count" id="count" role="status" aria-live="polite" aria-atomic="true"></p>
-      <label class="sort"><span data-i18n="sortLabel">مرتب‌سازی</span>
-        <select id="sort" aria-label="مرتب‌سازی سایت‌ها">
-          <option value="default" data-i18n="sortDefault">پیش‌فرض</option>
-          <option value="name" data-i18n="sortName">نام (الفبا)</option>
-          <option value="category" data-i18n="sortCategory">دسته‌بندی</option>
-        </select>
-      </label>
+      <div class="bar-right">
+        <div class="quick" id="quick" role="group" aria-label="فیلتر وضعیت" data-i18n-aria="statusAria">
+          <button class="quick-btn" type="button" data-health="all" aria-pressed="true"><span data-i18n="healthAll">همه</span></button>
+          <button class="quick-btn" type="button" data-health="up" aria-pressed="false"><span data-i18n="healthUp">فعال</span></button>
+          <button class="quick-btn" type="button" data-health="down" aria-pressed="false"><span data-i18n="healthDown">خطادار</span><span class="n" id="down-count" aria-hidden="true"></span></button>
+        </div>
+        <label class="sort"><span data-i18n="sortLabel">مرتب‌سازی</span>
+          <select id="sort" aria-label="مرتب‌سازی سایت‌ها">
+            <option value="default" data-i18n="sortDefault">پیش‌فرض</option>
+            <option value="name" data-i18n="sortName">نام (الفبا)</option>
+            <option value="category" data-i18n="sortCategory">دسته‌بندی</option>
+            <option value="visits" data-i18n="sortVisits">پربازدید</option>
+          </select>
+        </label>
+      </div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -567,7 +591,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
   <div class="lightbox-foot">
     <span class="lightbox-count" id="lightbox-count"></span>
     <span id="lightbox-hint"></span>
-    <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer"><span id="lightbox-visit">ورود به سایت</span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a>
+    <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer" data-site=""><span id="lightbox-visit">ورود به سایت</span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a>
   </div>
 </div>
 
@@ -1048,6 +1072,13 @@ const translations = {
     sortDefault: 'پیش‌فرض',
     sortName: 'نام (الفبا)',
     sortCategory: 'دسته‌بندی',
+    sortVisits: 'پربازدید',
+    statusAria: 'فیلتر وضعیت سایت‌ها',
+    healthAll: 'همه',
+    healthUp: 'فعال',
+    healthDown: 'خطادار',
+    topBadge: 'پربازدید',
+    visitsAria: (n) => `${n} بازدید در این مرورگر`,
     faqHeading: 'پرسش‌های کوتاه',
     faq1q: 'این فهرست رایگان است؟',
     faq1a: 'بله، مرور فهرست رایگان و بدون ثبت‌نام است. رایگان بودن دانلود و مجوز تصاویر را در هر سایت جداگانه بررسی کنید.',
@@ -1135,6 +1166,13 @@ const translations = {
     sortDefault: 'Default',
     sortName: 'Name (A–Z)',
     sortCategory: 'Category',
+    sortVisits: 'Most visited',
+    statusAria: 'Filter sites by status',
+    healthAll: 'All',
+    healthUp: 'Active',
+    healthDown: 'With errors',
+    topBadge: 'Top',
+    visitsAria: n => `${n} visits in this browser`,
     faqHeading: 'Quick questions',
     faq1q: 'Is this directory free?',
     faq1a: 'Yes. Browsing is free and needs no sign-up. Check download and license terms on each site separately.',
@@ -1249,14 +1287,57 @@ const FAVICONS = {
   'wallwidgy.app': 1
 };
 
-let category = 'all', query = '', lang = 'fa', sortBy = 'default';
+let category = 'all', query = '', lang = 'fa', sortBy = 'default', health = 'all';
 let visibleItems = [], previewIndex = -1, previewOpener = null;
+// Visits are counted in this browser only, per site URL.
+const VISIT_KEY = 'wallgallery-visits';
+let visits = {};
+try { visits = JSON.parse(localStorage.getItem(VISIT_KEY) || '{}') || {}; } catch (e) { visits = {}; }
+function saveVisits() { try { localStorage.setItem(VISIT_KEY, JSON.stringify(visits)); } catch (e) {} }
+function recordVisit(url) {
+  visits[url] = (Number(visits[url]) || 0) + 1;
+  saveVisits();
+}
+const EYE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-5 0-9 4.4-10 7 1 2.6 5 7 10 7s9-4.4 10-7c-1-2.6-5-7-10-7zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>';
+const STAR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg>';
+function visitsChip(t, seen) {
+  if (!seen) return '';
+  const label = esc(t.visitsAria(num(seen)));
+  return `<span class="visits" aria-label="${label}" title="${label}">${EYE_ICON}${num(seen)}</span>`;
+}
+function topBadgeHtml(t, url) {
+  const seen = visits[url] || 0;
+  return seen > 0 && seen === topVisits() ? `<span class="top-badge"><span class="visits">${STAR_ICON}${esc(t.topBadge)}</span></span>` : '';
+}
+// Patch the visit badges in place, so a click does not rebuild the whole grid.
+function refreshVisits() {
+  const t = translations[lang];
+  document.querySelectorAll('#grid .card').forEach(card => {
+    const link = card.querySelector('a[data-site]');
+    if (!link) return;
+    const url = link.dataset.site;
+    const badges = card.querySelector('.badges');
+    const old = badges.querySelector('.visits');
+    if (old) old.remove();
+    badges.insertAdjacentHTML('beforeend', visitsChip(t, visits[url] || 0));
+    const badge = card.querySelector('.top-badge');
+    const html = topBadgeHtml(t, url);
+    if (badge) badge.remove();
+    if (html) card.querySelector('.card-head').insertAdjacentHTML('beforebegin', html);
+  });
+}
+function topVisits() {
+  const best = Math.max(0, ...Object.values(visits).map(Number));
+  return best > 0 ? best : 0;
+}
 try {
   if (localStorage.getItem('wallgallery-language') === 'en') lang = 'en';
   const savedCat = localStorage.getItem('wallgallery-category');
   if (savedCat && DATA.some(x => x.category === savedCat)) category = savedCat;
   const savedSort = localStorage.getItem('wallgallery-sort');
-  if (savedSort === 'name' || savedSort === 'category') sortBy = savedSort;
+  if (['name', 'category', 'visits'].includes(savedSort)) sortBy = savedSort;
+  const savedHealth = localStorage.getItem('wallgallery-health');
+  if (savedHealth === 'up' || savedHealth === 'down') health = savedHealth;
 } catch (e) {}
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
@@ -1311,14 +1392,16 @@ function renderFilters() {
 
 const cardCache = new Map();
 function cardKey(x, i, terms, labels, t) {
-  return [x.url, i, lang, terms.join(' '), labels[x.category], platform(x.platform), t.visit, t.copy, t.openLabel, t.previewLabel, t.share, DOWN[domainOf(x.url)]].join('|');
+  return [x.url, i, lang, terms.join(' '), labels[x.category], platform(x.platform), t.visit, t.copy, t.openLabel, t.previewLabel, t.share, DOWN[domainOf(x.url)], visits[x.url] || 0, topVisits()].join('|');
 }
 function render() {
   const labels = Object.fromEntries(categoryNames[lang]);
   const t = translations[lang];
   const terms = norm(query).replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
   const rawTerms = query.trim().split(/\s+/).filter(Boolean);
-  const inCategory = ITEMS.filter(x => category === 'all' || x.category === category);
+  const top = topVisits();
+  const inCategory = ITEMS.filter(x => (category === 'all' || x.category === category) &&
+    (health === 'all' || (health === 'down' ? !!DOWN[domainOf(x.url)] : !DOWN[domainOf(x.url)])));
   const hayOf = x => norm([
     x.name, x.url, x.description, x.descriptionEN,
     x.platform, platform(x.platform, 'fa'), platform(x.platform, 'en'),
@@ -1339,7 +1422,8 @@ function render() {
     });
     nearMatch = result.length > 0;
   }
-  if (sortBy === 'name') result.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  if (sortBy === 'visits') result.sort((a, b) => (visits[b.url] || 0) - (visits[a.url] || 0) || a.name.localeCompare(b.name, 'en'));
+  else if (sortBy === 'name') result.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   else if (sortBy === 'category') {
     const order = categoryNames.fa.map(c => c[0]);
     result.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category) || a.name.localeCompare(b.name, 'en'));
@@ -1356,6 +1440,8 @@ function render() {
     const hasFavicon = !hasThumb && !!FAVICONS[domain];
     const down = DOWN[domain];
     const downDate = down ? dateOf(down) : '';
+    const seenChip = visitsChip(t, visits[x.url] || 0);
+    const topBadge = topBadgeHtml(t, x.url);
     const downNote = down ? `<p class="broken-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><strong>${esc(t.brokenTitle)}</strong>${esc(t.broken(downDate))}</span></p>` : '';
     const cardHtml = `<article class="card${down ? ' broken' : ''}">
       <button class="card-thumb${hasThumb ? '' : ` no-image${hasFavicon ? ' has-favicon' : ''}`}" type="button" data-preview="${i}" aria-label="${esc(t.previewLabel)}: ${esc(x.name)}">
@@ -1363,16 +1449,17 @@ function render() {
         ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="" width="480" height="300" loading="lazy" decoding="async">` : ''}
         <span class="thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6m6 9-3.5-3.5"/></svg></span>
       </button>
+      ${topBadge}
       <div class="card-head">
         <div class="logo" aria-hidden="true">${esc(initials(x.name))}</div>
         <div class="titles"><h3>${highlight(x.name, terms, rawTerms)}</h3><small dir="ltr">${highlight(domain, terms, rawTerms)}</small></div>
-        <span class="card-links"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.openLabel)}: ${esc(x.name)}" title="${esc(t.openLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a><button class="share" type="button" data-share="${esc(x.url)}" data-name="${esc(x.name)}" aria-label="${esc(t.share)}: ${esc(x.name)}" title="${esc(t.share)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 16V3m0 0 4 4m-4-4L8 7"/></svg></button></span>
+        <span class="card-links"><a href="${esc(x.url)}" data-site="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.openLabel)}: ${esc(x.name)}" title="${esc(t.openLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a><button class="share" type="button" data-share="${esc(x.url)}" data-name="${esc(x.name)}" aria-label="${esc(t.share)}: ${esc(x.name)}" title="${esc(t.share)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 16V3m0 0 4 4m-4-4L8 7"/></svg></button></span>
       </div>
-      <div class="badges"><span class="badge">${esc(labels[x.category])}</span><span class="badge muted">${esc(platform(x.platform))}</span></div>
+      <div class="badges"><span class="badge">${esc(labels[x.category])}</span><span class="badge muted">${esc(platform(x.platform))}</span>${seenChip}</div>
       ${downNote}
       <p class="desc">${esc(lang === 'fa' ? x.description : x.descriptionEN)}</p>
       <div class="card-bottom">
-        <a class="visit" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg>${esc(t.visit)}</a>
+        <a class="visit" href="${esc(x.url)}" data-site="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg>${esc(t.visit)}</a>
         <button class="copy" type="button" data-copy="${esc(x.url)}" aria-label="${esc(t.copy)}: ${esc(x.name)}">${esc(t.copy)}</button>
       </div>
     </article>`;
@@ -1413,6 +1500,8 @@ function setLanguage() {
   sort.setAttribute('aria-label', t.sortAria);
   [...sort.options].forEach(o => { const v = t['sort' + o.value.charAt(0).toUpperCase() + o.value.slice(1)]; if (v) o.textContent = v; });
   sort.value = sortBy;
+  $('#quick').querySelectorAll('.quick-btn').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.health === health)); });
+  $('#down-count').textContent = num(Object.keys(DOWN).length);
   $('#search').value = query;
   $('#search').closest('.search').classList.toggle('has-value', query.length > 0);
   const tw = $('#tw-title');
@@ -1509,6 +1598,24 @@ $('#sort').addEventListener('change', e => {
   render();
 });
 
+$('#quick').addEventListener('click', e => {
+  const b = e.target.closest('[data-health]');
+  if (!b) return;
+  health = b.dataset.health;
+  try { localStorage.setItem('wallgallery-health', health); } catch (err) {}
+  $('#quick').querySelectorAll('.quick-btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#grid').dataset.quiet = 'false';
+  render();
+});
+
+// Count a visit when a site link is followed from the directory.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-site]');
+  if (!a) return;
+  recordVisit(a.dataset.site);
+  if (sortBy === 'visits') render(); else refreshVisits();
+}, true);
+
 document.addEventListener('keydown', e => {
   if (!$('#lightbox').hidden) return;
   const tag = (e.target.tagName || '').toLowerCase();
@@ -1579,6 +1686,7 @@ function openPreview(i, opener) {
   $('#lightbox-host').textContent = domain;
   $('#lightbox-count').textContent = t.previewCount(previewIndex + 1, visibleItems.length);
   $('#lightbox-link').href = x.url;
+  $('#lightbox-link').dataset.site = x.url;
   $('#lightbox-link').setAttribute('aria-label', `${t.visit}: ${x.name}`);
   const fallback = $('#lightbox-fallback');
   fallback.hidden = true;

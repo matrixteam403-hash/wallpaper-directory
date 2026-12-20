@@ -39,6 +39,17 @@ class DirectoryTests(unittest.TestCase):
             self.assertTrue(host in urls,host)
             self.assertIn(host,re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)+re.search(r'const THUMBS = \{(.*?)\};',html,re.S).group(1),host)
         self.assertEqual(html.count('const DOWN = {'),1)
+        self.assertEqual(html.count('data-health="'),3)
+        for key in ('all','up','down'):
+            self.assertIn(f'data-health="{key}"',html)
+        self.assertIn('<option value="visits"',html)
+        self.assertIn("const VISIT_KEY = 'wallgallery-visits'",html)
+        self.assertIn('function recordVisit(url)',html)
+        self.assertIn('a[data-site]',html)
+        self.assertIn('function refreshVisits()',html)
+        self.assertIn('function visitsChip(t, seen)',html)
+        self.assertIn('prefers-reduced-motion:no-preference',html)
+        self.assertEqual(html.count('function topBadgeHtml('),1)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:
