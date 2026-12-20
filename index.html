@@ -215,15 +215,26 @@ html[dir=ltr] .filters-fade[data-overflow=true]::after{background:linear-gradien
 .card-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .35s ease,transform .25s ease;background:#0b1523}
 .card-thumb img.loaded{opacity:1}
 .card-thumb.loaded{animation:none;background:#0b1523}
-@media(hover:hover){.card-thumb:hover img{transform:scale(1.03)}}
+@media(hover:hover){.card-thumb:hover img:not(.thumb-favicon){transform:scale(1.03)}}
 .card-thumb:focus-visible{outline:2px solid #9fd2ff;outline-offset:3px}
 .card-thumb .thumb-zoom{position:absolute;inset-inline-end:8px;bottom:8px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(7,17,31,.78);border:1px solid #35516f;color:#cfe6ff;pointer-events:none;opacity:0;transition:opacity .2s}
 .card-thumb:hover .thumb-zoom,.card-thumb:focus-visible .thumb-zoom{opacity:1}
 .card-thumb .thumb-zoom svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.thumb-fallback{display:none;place-items:center;color:#5f7d9d;font:800 22px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:.04em}
-.card-thumb.no-image{animation:none;background:linear-gradient(150deg,#122034,#0d1826);border-style:dashed}
+.card-thumb .thumb-fallback{display:none;position:absolute;inset:0;place-items:center;color:#dceeff;font:800 34px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.card-thumb .thumb-fallback::after{content:"";position:absolute;inset:14% 18%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,190,255,.18),transparent)}
+.card-thumb.no-image{animation:none;border-style:solid;border-color:#2c4a6b}
+.card-thumb.no-image::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(124,192,255,.55),transparent);opacity:.6}
+.card-thumb.no-image.has-favicon{background:radial-gradient(120% 90% at 50% 40%,#16283e,#0c1725 70%)}
 .card-thumb.no-image .thumb-fallback{display:grid}
-.card-thumb.no-image img,.card-thumb.no-image .thumb-zoom{display:none}
+.card-thumb.no-image img:not(.thumb-favicon){display:none}
+.card-thumb.no-image:not(.has-favicon) .thumb-zoom{display:none}
+.card-thumb .thumb-favicon{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:64px;height:64px;object-fit:contain;opacity:1;background:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.thumb-fallback.tone-0{background:linear-gradient(135deg,#1b3a5c,#0f2236)}
+.thumb-fallback.tone-1{background:linear-gradient(135deg,#2c2a5e,#151a35)}
+.thumb-fallback.tone-2{background:linear-gradient(135deg,#12433f,#0d2524)}
+.thumb-fallback.tone-3{background:linear-gradient(135deg,#4a2a3c,#25141d)}
+.thumb-fallback.tone-4{background:linear-gradient(135deg,#413318,#211a0d)}
+.thumb-fallback.tone-5{background:linear-gradient(135deg,#223d2a,#101f16)}
 .card-links{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;flex:none}
 .card-links a{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid transparent;color:#8fb0d0;transition:color .18s,background .18s,border-color .18s}
 .card-links a:hover{color:#dcefff;background:#16273e;border-color:#2f4763}
@@ -297,6 +308,8 @@ html[dir=ltr] .titles{text-align:left}
 .lightbox-close svg,.lightbox-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lightbox-stage{display:grid;place-items:center;min-height:0;position:relative}
 .lightbox-stage img{max-width:100%;max-height:100%;border-radius:14px;border:1px solid #2b4260;background:#0b1523;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.lightbox-stage img.is-icon{max-width:min(64vw,192px);max-height:min(64vw,192px);width:192px;height:192px;object-fit:contain;background:linear-gradient(150deg,#122034,#0c1725);padding:32px;image-rendering:auto}
+.lightbox-fallback{width:min(100%,520px);aspect-ratio:16/10;display:grid;place-items:center;border-radius:14px;border:1px solid #2b4260;color:#dceeff;font:800 56px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.5);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
 .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #2f4763;background:rgba(12,24,40,.85);color:#dceeff}
 .lightbox-nav:hover{border-color:var(--blue);background:#16273e}
 .lightbox-prev{inset-inline-start:8px}
@@ -517,6 +530,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
   <div class="lightbox-stage">
     <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="تصویر قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
     <img id="lightbox-img" alt="" width="480" height="300">
+    <div class="lightbox-fallback" id="lightbox-fallback" aria-hidden="true" hidden></div>
     <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="تصویر بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <div class="lightbox-foot">
@@ -1147,6 +1161,22 @@ const THUMBS = {
   'zedge.net': 1
 };
 
+const FAVICONS = {
+  '4kwallpapers.com': 1,
+  'hdqwalls.com': 1,
+  'hdwallpapers.in': 1,
+  'maps.google.com': 1,
+  'metmuseum.org': 1,
+  'mylivewallpapers.com': 1,
+  'pexels.com': 1,
+  'simpledesktops.com': 1,
+  'stocksnap.io': 1,
+  'wall.alphacoders.com': 1,
+  'wallnesthd.com': 1,
+  'wallpaperflare.com': 1,
+  'xtrafondos.com': 1
+};
+
 let category = 'all', query = '', lang = 'fa', sortBy = 'default';
 let visibleItems = [], previewIndex = -1, previewOpener = null;
 try { if (localStorage.getItem('wallgallery-language') === 'en') lang = 'en'; } catch (e) {}
@@ -1224,14 +1254,15 @@ function render() {
   $('#grid').innerHTML = result.length ? result.map((x, i) => {
     const domain = domainOf(x.url);
     const hasThumb = !!THUMBS[domain];
+    const hasFavicon = !hasThumb && !!FAVICONS[domain];
     return `<article class="card">
-      <button class="card-thumb${hasThumb ? '' : ' no-image'}" type="button" data-preview="${i}" aria-label="${esc(t.previewLabel)}: ${esc(x.name)}">
-        <span class="thumb-fallback" aria-hidden="true">${esc(x.name.slice(0, 2).toUpperCase())}</span>
+      <button class="card-thumb${hasThumb ? '' : ` no-image${hasFavicon ? ' has-favicon' : ''}`}" type="button" data-preview="${i}" aria-label="${esc(t.previewLabel)}: ${esc(x.name)}">
+        ${hasFavicon ? `<img class="thumb-favicon" src="favicons/${esc(domain)}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">` : `<span class="thumb-fallback tone-${toneOf(domain)}" aria-hidden="true">${esc(initials(x.name))}</span>`}
         ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="" width="480" height="300" loading="lazy" decoding="async">` : ''}
         <span class="thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6m6 9-3.5-3.5"/></svg></span>
       </button>
       <div class="card-head">
-        <div class="logo" aria-hidden="true">${esc(x.name.slice(0, 2).toUpperCase())}</div>
+        <div class="logo" aria-hidden="true">${esc(initials(x.name))}</div>
         <div class="titles"><h3>${highlight(x.name, terms, rawTerms)}</h3><small dir="ltr">${highlight(domain, terms, rawTerms)}</small></div>
         <span class="card-links"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.openLabel)}: ${esc(x.name)}" title="${esc(t.openLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a></span>
       </div>
@@ -1371,6 +1402,15 @@ document.addEventListener('keydown', e => {
 });
 
 function thumbLoaded(img) { img.classList.add('loaded'); const box = img.closest('.card-thumb'); if (box) box.classList.add('loaded'); }
+function initials(name) {
+  const words = name.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  const first = words[0] || name;
+  const acronym = first.length >= 2 && first.length <= 4 && first === first.toUpperCase() && /[A-Z0-9]/.test(first);
+  if (acronym) return first.slice(0, 2);
+  if (words.length > 1) return (first[0] + words[1][0]).toUpperCase();
+  return first.slice(0, 2).toUpperCase();
+}
+function toneOf(text) { let h = 0; for (const ch of text) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h % 6; }
 $('#grid').addEventListener('load', e => { if (e.target.tagName === 'IMG') thumbLoaded(e.target); }, true);
 $('#grid').addEventListener('error', e => { if (e.target.tagName === 'IMG') { const box = e.target.closest('.card-thumb'); if (box) box.classList.add('no-image'); } }, true);
 
@@ -1385,16 +1425,27 @@ function openPreview(i, opener) {
   $('#lightbox-count').textContent = t.previewCount(previewIndex + 1, visibleItems.length);
   $('#lightbox-link').href = x.url;
   $('#lightbox-link').setAttribute('aria-label', `${t.visit}: ${x.name}`);
+  const fallback = $('#lightbox-fallback');
+  fallback.hidden = true;
   if (THUMBS[domain]) {
     img.hidden = false;
     img.alt = `${t.previewLabel}: ${x.name}`;
     img.src = `thumbs/${domain}.webp`;
+  } else if (FAVICONS[domain]) {
+    img.hidden = false;
+    img.alt = `${t.previewLabel}: ${x.name}`;
+    img.src = `favicons/${domain}.webp`;
+    $('#lightbox-count').textContent = t.previewCount(previewIndex + 1, visibleItems.length);
   } else {
     img.hidden = true;
     img.removeAttribute('src');
     img.alt = '';
+    fallback.hidden = false;
+    fallback.className = `lightbox-fallback tone-${toneOf(domain)}`;
+    fallback.textContent = initials(x.name);
     $('#lightbox-count').textContent = t.previewNone;
   }
+  img.classList.toggle('is-icon', !THUMBS[domain] && !!FAVICONS[domain]);
   if (box.hidden) {
     box.hidden = false;
     document.documentElement.style.overflow = 'hidden';
@@ -1443,7 +1494,16 @@ $('#lightbox').addEventListener('keydown', e => {
   }
 });
 
-let timer;
+let timer, toastSeq = 0;
+function showToast(msg) {
+  const toast = $('#toast');
+  toast.textContent = '';
+  const seq = ++toastSeq;
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => { if (seq === toastSeq) { toast.textContent = msg; toast.classList.remove('show'); } }, 2200);
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (seq === toastSeq) toast.textContent = msg; }));
+}
 document.addEventListener('click', async e => {
   const thumb = e.target.closest('[data-preview]');
   if (thumb) { openPreview(Number(thumb.dataset.preview), thumb); return; }
@@ -1479,11 +1539,7 @@ document.addEventListener('click', async e => {
       try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch (err) { fallback(); }
     } else fallback();
   } catch (err) {}
-  const toast = $('#toast');
-  toast.textContent = ok ? translations[lang].copied : translations[lang].failed;
-  toast.classList.add('show');
-  clearTimeout(timer);
-  timer = setTimeout(() => toast.classList.remove('show'), 2200);
+  showToast(ok ? translations[lang].copied : translations[lang].failed);
 });
 
 const yearEl = $('#year');

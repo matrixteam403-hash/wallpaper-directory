@@ -30,6 +30,11 @@ class DirectoryTests(unittest.TestCase):
         for host in hosts:
             self.assertTrue((ROOT/'thumbs'/f'{host}.webp').exists(),host)
         self.assertEqual(html.count('const THUMBS = {'),1)
+        favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
+        fav_hosts=re.findall(r"'([^']+)': 1",favs)
+        for host in fav_hosts:
+            self.assertFalse(host in hosts,host)
+            self.assertTrue((ROOT/'favicons'/f'{host}.webp').exists(),host)
     def test_search_and_shortcuts(self):
         html=(ROOT/'index.html').read_text()
         self.assertIn("e.key === '/'",html)
