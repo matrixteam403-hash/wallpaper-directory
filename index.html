@@ -54,6 +54,9 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 
 /* Motion */
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes lightbox-in{from{opacity:0}to{opacity:1}}
+@keyframes lightbox-stage-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
 @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 12px #9bd4ff}50%{opacity:.45;box-shadow:0 0 4px #9bd4ff}}
 @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 @keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
@@ -214,7 +217,7 @@ html[dir=ltr] .filters-fade::after{background:linear-gradient(to right,#0d1827,t
 .card:focus-within::before{opacity:1}
 .card-head{display:flex;align-items:center;gap:12px;min-width:0}
 .card-thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;margin:-4px 0 2px;padding:0;border:1px solid #233750;border-radius:12px;overflow:hidden;background:linear-gradient(110deg,#0d1a2b 20%,#13243a 40%,#0d1a2b 60%) 0 0/200% 100%;animation:shimmer 1.6s linear infinite}
-.card-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .35s ease,transform .25s ease;background:#0b1523}
+.card-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .3s ease,transform .25s ease;background:#0b1523}
 .card-thumb img.loaded{opacity:1}
 .card-thumb.loaded{animation:none;background:#0b1523}
 @media(hover:hover){.card-thumb:hover img:not(.thumb-favicon){transform:scale(1.03)}}
@@ -241,8 +244,9 @@ html[dir=ltr] .filters-fade::after{background:linear-gradient(to right,#0d1827,t
 .thumb-fallback.tone-4{background:linear-gradient(135deg,#413318,#211a0d)}
 .thumb-fallback.tone-5{background:linear-gradient(135deg,#223d2a,#101f16)}
 .card-links{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;flex:none}
-.card-links a{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid transparent;color:#8fb0d0;transition:color .18s,background .18s,border-color .18s}
-.card-links a:hover{color:#dcefff;background:#16273e;border-color:#2f4763}
+.card-links a,.card-links button{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid transparent;background:none;color:#8fb0d0;transition:color .18s,background .18s,border-color .18s}
+.card-links a:hover,.card-links button:hover{color:#dcefff;background:#16273e;border-color:#2f4763}
+.card-links button:focus-visible,.card-links a:focus-visible{outline:2px solid #9fd2ff;outline-offset:2px}
 .card-links svg{width:16px;height:16px}
 .logo{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:14px;background:linear-gradient(145deg,#e2f0ff,#a6caf3);border:1px solid #cfe6ff;color:#123f6e;font:800 17px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:-.02em}
 .titles{min-width:0;direction:ltr}
@@ -305,6 +309,9 @@ html[dir=ltr] .titles{text-align:left}
 
 .lightbox{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:16px;background:rgba(4,8,14,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lightbox[hidden]{display:none}
+.lightbox:not([hidden]){animation:lightbox-in .2s ease both}
+.lightbox:not([hidden]) .lightbox-stage{animation:lightbox-stage-in .28s cubic-bezier(.2,.7,.2,1) both}
+.lightbox-stage img{transition:opacity .2s ease}
 .lightbox-bar{display:flex;align-items:center;gap:10px;color:#e7f2ff;min-width:0}
 .lightbox-title{font-weight:800;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lightbox-host{color:#8fa8c2;font-size:11.5px;direction:ltr;unicode-bidi:isolate}
@@ -1013,6 +1020,7 @@ const translations = {
     visit: 'ورود به سایت',
     copy: 'کپی لینک',
     copied: 'آدرس کپی شد',
+    share: 'اشتراک‌گذاری',
     failed: 'کپی انجام نشد؛ آدرس را از سایت بردارید.',
     emptyTitle: 'موردی پیدا نشد',
     empty: 'نام یا دسته دیگری را امتحان کنید.',
@@ -1052,7 +1060,8 @@ const translations = {
     top: 'بازگشت به بالا',
     topShort: 'بالا',
     openLabel: 'باز کردن',
-    count: n => `${num(n)} سایت نمایش داده می‌شود`
+    count: n => `${num(n)} سایت نمایش داده می‌شود`,
+    countNear: n => `${num(n)} سایت نزدیک نمایش داده می‌شود`
   },
   en: {
     metaTitle: 'Wall Gallery | Wallpaper Directory',
@@ -1096,6 +1105,7 @@ const translations = {
     visit: 'Visit site',
     copy: 'Copy link',
     copied: 'Link copied',
+    share: 'Share',
     failed: 'Could not copy; copy the address from the site page.',
     emptyTitle: 'No matches found',
     empty: 'Try another name or category.',
@@ -1135,7 +1145,8 @@ const translations = {
     top: 'Back to top',
     topShort: 'Top',
     openLabel: 'Open',
-    count: n => `${num(n)} ${n === 1 ? 'site' : 'sites'} shown`
+    count: n => `${num(n)} ${n === 1 ? 'site' : 'sites'} shown`,
+    countNear: n => `${num(n)} near ${n === 1 ? 'match' : 'matches'} shown`
   }
 };
 
@@ -1146,6 +1157,26 @@ const norm = s => String(s).toLowerCase()
   .replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u200c\u200e\u200f]/g,' ')
   .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
   .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660));
+// Simple typo tolerance: Levenshtein distance, capped for speed.
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      best = Math.min(best, cur[j]);
+    }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function nearWord(word, text) {
+  const max = word.length <= 4 ? 1 : word.length <= 8 ? 2 : 3;
+  return text.split(/[^\p{L}\p{N}]+/u).some(w => w && editDistance(word, w, max) <= max);
+}
 
 const THUMBS = {
   'anime-pictures.net': 1,
@@ -1260,30 +1291,41 @@ function renderFilters() {
 
 const cardCache = new Map();
 function cardKey(x, i, terms, labels, t) {
-  return [x.url, i, lang, terms.join(' '), labels[x.category], platform(x.platform), t.visit, t.copy, t.openLabel, t.previewLabel].join('|');
+  return [x.url, i, lang, terms.join(' '), labels[x.category], platform(x.platform), t.visit, t.copy, t.openLabel, t.previewLabel, t.share].join('|');
 }
 function render() {
   const labels = Object.fromEntries(categoryNames[lang]);
   const t = translations[lang];
   const terms = norm(query).replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
   const rawTerms = query.trim().split(/\s+/).filter(Boolean);
-  const result = ITEMS.filter(x => {
-    if (category !== 'all' && x.category !== category) return false;
+  const inCategory = ITEMS.filter(x => category === 'all' || x.category === category);
+  const hayOf = x => norm([
+    x.name, x.url, x.description, x.descriptionEN,
+    x.platform, platform(x.platform, 'fa'), platform(x.platform, 'en'),
+    CAT_FA[x.category], CAT_EN[x.category], x.category
+  ].join(' '));
+  const nameOf = x => norm(`${x.name} ${domainOf(x.url)}`);
+  let result = inCategory.filter(x => {
     if (!terms.length) return true;
-    const hay = norm([
-      x.name, x.url, x.description, x.descriptionEN,
-      x.platform, platform(x.platform, 'fa'), platform(x.platform, 'en'),
-      CAT_FA[x.category], CAT_EN[x.category], x.category
-    ].join(' '));
+    const hay = hayOf(x);
     return terms.every(w => hay.includes(w));
   });
+  // Nothing found: try a simple typo-tolerant match on the site name and domain.
+  let nearMatch = false;
+  if (!result.length && terms.length) {
+    result = inCategory.filter(x => {
+      const name = nameOf(x);
+      return terms.every(w => nearWord(w, name));
+    });
+    nearMatch = result.length > 0;
+  }
   if (sortBy === 'name') result.sort((a, b) => a.name.localeCompare(b.name, 'en'));
   else if (sortBy === 'category') {
     const order = categoryNames.fa.map(c => c[0]);
     result.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category) || a.name.localeCompare(b.name, 'en'));
   }
   const count = $('#count');
-  count.textContent = t.count(result.length);
+  count.textContent = nearMatch ? t.countNear(result.length) : t.count(result.length);
 
   visibleItems = result;
   $('#grid').innerHTML = result.length ? result.map((x, i) => {
@@ -1301,7 +1343,7 @@ function render() {
       <div class="card-head">
         <div class="logo" aria-hidden="true">${esc(initials(x.name))}</div>
         <div class="titles"><h3>${highlight(x.name, terms, rawTerms)}</h3><small dir="ltr">${highlight(domain, terms, rawTerms)}</small></div>
-        <span class="card-links"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.openLabel)}: ${esc(x.name)}" title="${esc(t.openLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a></span>
+        <span class="card-links"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.openLabel)}: ${esc(x.name)}" title="${esc(t.openLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a><button class="share" type="button" data-share="${esc(x.url)}" data-name="${esc(x.name)}" aria-label="${esc(t.share)}: ${esc(x.name)}" title="${esc(t.share)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 16V3m0 0 4 4m-4-4L8 7"/></svg></button></span>
       </div>
       <div class="badges"><span class="badge">${esc(labels[x.category])}</span><span class="badge muted">${esc(platform(x.platform))}</span></div>
       <p class="desc">${esc(lang === 'fa' ? x.description : x.descriptionEN)}</p>
@@ -1486,6 +1528,24 @@ $('#grid').addEventListener('error', e => {
   }
 }, true);
 
+// Soft swap: hide at once, load the new image, then fade it in.
+function setLightboxSrc(img, src) {
+  img.hidden = false;
+  if (img.getAttribute('src') === src) return;
+  const next = new Image();
+  const apply = () => {
+    img.style.transition = 'none';
+    img.style.opacity = '0';
+    img.src = src;
+    void img.offsetWidth; // let the hidden state paint first
+    img.style.transition = '';
+    requestAnimationFrame(() => { img.style.opacity = ''; });
+  };
+  next.onload = apply;
+  next.onerror = apply;
+  next.src = src;
+}
+
 function openPreview(i, opener) {
   if (!visibleItems.length) return;
   previewIndex = (i + visibleItems.length) % visibleItems.length;
@@ -1500,13 +1560,11 @@ function openPreview(i, opener) {
   const fallback = $('#lightbox-fallback');
   fallback.hidden = true;
   if (THUMBS[domain]) {
-    img.hidden = false;
+    setLightboxSrc(img, `thumbs/${domain}.webp`);
     img.alt = `${t.previewLabel}: ${x.name}`;
-    img.src = `thumbs/${domain}.webp`;
   } else if (FAVICONS[domain]) {
-    img.hidden = false;
+    setLightboxSrc(img, `favicons/${domain}.webp`);
     img.alt = `${t.previewLabel}: ${x.name}`;
-    img.src = `favicons/${domain}.webp`;
     $('#lightbox-count').textContent = t.previewCount(previewIndex + 1, visibleItems.length);
   } else {
     img.hidden = true;
@@ -1631,6 +1689,25 @@ document.addEventListener('click', async e => {
     } else fallback();
   } catch (err) {}
   showToast(ok ? translations[lang].copied : translations[lang].failed);
+});
+
+$('#grid').addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]');
+  if (!b) return;
+  const t = translations[lang];
+  const url = b.dataset.share, title = b.dataset.name;
+  try {
+    if (navigator.share) {
+      await navigator.share({title, url});
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    showToast(t.copied);
+  } catch (err) {
+    // A cancelled share sheet is not an error the user needs to see.
+    if (err && err.name === 'AbortError') return;
+    showToast(t.failed);
+  }
 });
 
 const yearEl = $('#year');
