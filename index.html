@@ -221,7 +221,10 @@ html[dir=ltr] .filters-fade[data-overflow=true]::after{background:linear-gradien
 .card-thumb:hover .thumb-zoom,.card-thumb:focus-visible .thumb-zoom{opacity:1}
 .card-thumb .thumb-zoom svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card-thumb .thumb-fallback{display:none;position:absolute;inset:0;place-items:center;color:#dceeff;font:800 34px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.card-thumb .thumb-fallback::after{content:"";position:absolute;inset:14% 18%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,190,255,.18),transparent)}
+.card-thumb .thumb-fallback::after{content:"";position:absolute;inset:10% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(120,190,255,.22),transparent 72%)}
+.card-thumb .thumb-fallback::before{content:"";position:absolute;width:112px;height:112px;border-radius:50%;border:1px solid rgba(140,200,255,.3);background:radial-gradient(closest-side,rgba(90,160,240,.16),transparent);box-shadow:0 0 0 10px rgba(120,190,255,.05)}
+.card-thumb .thumb-fallback{font-size:38px}
+.card-thumb.no-image:not(.has-favicon):hover .thumb-fallback::before{border-color:rgba(160,215,255,.5)}
 .card-thumb.no-image{animation:none;border-style:solid;border-color:#2c4a6b}
 .card-thumb.no-image::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(124,192,255,.55),transparent);opacity:.6}
 .card-thumb.no-image.has-favicon{background:radial-gradient(120% 90% at 50% 40%,#16283e,#0c1725 70%)}
@@ -312,6 +315,7 @@ html[dir=ltr] .titles{text-align:left}
 .lightbox-fallback{width:min(100%,520px);aspect-ratio:16/10;display:grid;place-items:center;border-radius:14px;border:1px solid #2b4260;color:#dceeff;font:800 56px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.5);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
 .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #2f4763;background:rgba(12,24,40,.85);color:#dceeff}
 .lightbox-nav:hover{border-color:var(--blue);background:#16273e}
+.lightbox-nav:disabled{opacity:.35;cursor:default;border-color:#2f4763;background:rgba(12,24,40,.85)}
 .lightbox-prev{inset-inline-start:8px}
 .lightbox-next{inset-inline-end:8px}
 html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scaleX(-1)}
@@ -380,7 +384,16 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 @media print{
-  .header,.hero-bg,.hero-actions,.skip,.toast,.faq,.more-box,.notice{display:none!important}
+  .header,.hero-bg,.hero-actions,.skip,.toast,.faq,.more-box,.notice,.jump-top,.search-key,.thumb-zoom,.filters-fade::after{display:none!important}
+  *{animation:none!important;transition:none!important;box-shadow:none!important}
+  .card-thumb{background:#f2f2f2;border-color:#bbb}
+  .card-thumb img{opacity:1}
+  .thumb-favicon,.thumb-fallback{filter:none!important;text-shadow:none!important}
+  .thumb-fallback{color:#444!important}
+  .chip{background:none;border-color:#bbb}
+  .badge,.visit,.copy{border:1px solid #bbb}
+  .count{color:#111}
+  *{text-shadow:none!important}
   body{background:#fff;color:#111}
   .hero{border:0;box-shadow:none;background:none;min-height:0}
   .hero::before,.hero::after{display:none}
@@ -1183,12 +1196,19 @@ const FAVICONS = {
   'wallnesthd.com': 1,
   'wallpaperflare.com': 1,
   'wsupercars.com': 1,
-  'xtrafondos.com': 1
+  'xtrafondos.com': 1,
+  'wallwidgy.app': 1
 };
 
 let category = 'all', query = '', lang = 'fa', sortBy = 'default';
 let visibleItems = [], previewIndex = -1, previewOpener = null;
-try { if (localStorage.getItem('wallgallery-language') === 'en') lang = 'en'; } catch (e) {}
+try {
+  if (localStorage.getItem('wallgallery-language') === 'en') lang = 'en';
+  const savedCat = localStorage.getItem('wallgallery-category');
+  if (savedCat && DATA.some(x => x.category === savedCat)) category = savedCat;
+  const savedSort = localStorage.getItem('wallgallery-sort');
+  if (savedSort === 'name' || savedSort === 'category') sortBy = savedSort;
+} catch (e) {}
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
 
@@ -1353,6 +1373,7 @@ $('#filters').addEventListener('click', e => {
   const b = e.target.closest('[data-category]');
   if (!b) return;
   category = b.dataset.category;
+  try { localStorage.setItem('wallgallery-category', category); } catch (err) {}
   $('#grid').dataset.quiet = 'false';
   renderFilters();
   updateFade();
@@ -1403,7 +1424,11 @@ $('#filters').addEventListener('scroll', updateFade, {passive: true});
 window.addEventListener('resize', updateFade, {passive: true});
 $('#jump-top').addEventListener('click', () => window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
 
-$('#sort').addEventListener('change', e => { sortBy = e.target.value; render(); });
+$('#sort').addEventListener('change', e => {
+  sortBy = e.target.value;
+  try { localStorage.setItem('wallgallery-sort', sortBy); } catch (err) {}
+  render();
+});
 
 document.addEventListener('keydown', e => {
   if (!$('#lightbox').hidden) return;
@@ -1459,6 +1484,8 @@ function openPreview(i, opener) {
     img.alt = '';
     fallback.hidden = false;
     fallback.className = `lightbox-fallback tone-${toneOf(domain)}`;
+    fallback.setAttribute('role', 'img');
+    fallback.setAttribute('aria-label', `${t.previewLabel}: ${x.name}`);
     fallback.textContent = initials(x.name);
     $('#lightbox-count').textContent = t.previewNone;
   }
@@ -1468,6 +1495,9 @@ function openPreview(i, opener) {
     document.documentElement.style.overflow = 'hidden';
     $('#lightbox-close').focus();
   }
+  // On the first and last item, disable the arrow that would do nothing.
+  $('#lightbox-prev').disabled = previewIndex <= 0;
+  $('#lightbox-next').disabled = previewIndex >= visibleItems.length - 1;
 }
 
 function closePreview() {
@@ -1527,6 +1557,7 @@ document.addEventListener('click', async e => {
   const clear = e.target.closest('[data-clear]');
   if (clear) {
     category = 'all';
+    try { localStorage.setItem('wallgallery-category', category); } catch (err) {}
     query = '';
     $('#search').value = '';
     $('#search').closest('.search').classList.remove('has-value');
