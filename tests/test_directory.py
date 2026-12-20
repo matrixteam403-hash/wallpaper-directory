@@ -30,6 +30,15 @@ class DirectoryTests(unittest.TestCase):
         for host in hosts:
             self.assertTrue((ROOT/'thumbs'/f'{host}.webp').exists(),host)
         self.assertEqual(html.count('const THUMBS = {'),1)
+        data=json.loads((ROOT/'data.json').read_text())
+        urls={urlparse(x['url']).hostname.removeprefix('www.') for x in data}
+        down=re.search(r'const DOWN = \{(.*?)\};',html,re.S).group(1)
+        down_hosts=re.findall(r"'([^']+)': '\d{4}-\d{2}-\d{2}'",down)
+        self.assertTrue(down_hosts)
+        for host in down_hosts:
+            self.assertTrue(host in urls,host)
+            self.assertIn(host,re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)+re.search(r'const THUMBS = \{(.*?)\};',html,re.S).group(1),host)
+        self.assertEqual(html.count('const DOWN = {'),1)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:
