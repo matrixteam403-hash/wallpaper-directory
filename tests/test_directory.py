@@ -47,9 +47,15 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('function recordVisit(url)',html)
         self.assertIn('a[data-site]',html)
         self.assertIn('function refreshVisits()',html)
-        self.assertIn('function visitsChip(t, seen)',html)
+        self.assertIn('function visitsChip(t, seen, isTop = false)',html)
         self.assertIn('prefers-reduced-motion:no-preference',html)
-        self.assertEqual(html.count('function topBadgeHtml('),1)
+        self.assertIn('id="clear-visits"',html)
+        self.assertIn('data-clear-visits',html)
+        self.assertIn('function lastSeenHtml(t, url)',html)
+        self.assertIn("const raw = JSON.parse(localStorage.getItem(VISIT_KEY) || '{}') || {};",html)
+        # both languages carry the new labels
+        for key in ('lastVisit','lastVisitAria','clearVisits','clearVisitsConfirm','visitsCleared'):
+            self.assertEqual(len(re.findall(rf'^\s{{4}}{key}:',html,re.M)),2,key)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:
