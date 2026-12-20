@@ -99,7 +99,7 @@ html[dir=rtl] .brand-name small{text-align:right}
 .nav{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
 .nav a,.lang-toggle{display:inline-flex;align-items:center;justify-content:center;color:#e2eeff;cursor:pointer;border:1px solid #2c4059;background:#111e31;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;transition:border-color .18s,background .18s,color .18s,transform .18s}
 .nav a:active,.lang-toggle:active{transform:scale(.96)}
-@media(hover:none){.nav a,.lang-toggle{min-height:44px;min-width:44px}}
+@media(hover:none){.nav a,.lang-toggle{min-height:44px;min-width:44px}.jump-top{min-height:44px}.card-links a{width:44px;height:44px}}
 .nav a:hover,.lang-toggle:hover{border-color:var(--blue);background:#16273e;color:#fff}
 .lang-toggle{font-family:"Vazirmatn",system-ui,sans-serif;font-weight:800;min-width:42px;padding-inline:10px}
 
@@ -113,6 +113,8 @@ html[dir=ltr] .hero::before{background:linear-gradient(to right,rgba(4,9,17,.96)
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:linear-gradient(110deg,#000,transparent 62%);mask-image:linear-gradient(110deg,#000,transparent 62%)}
 .hero-copy{position:relative;z-index:1;padding:clamp(28px,5vw,62px);max-width:min(740px,100%)}
 @media(min-width:1400px){.hero-copy{max-width:820px}.hero h1{font-size:clamp(32px,4vw,64px)}}
+@media(min-width:1920px){.hero{min-height:600px}}
+@media(min-width:1920px) and (max-height:820px){.hero{min-height:520px}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;direction:ltr;padding:6px 12px;border-radius:999px;border:1px solid rgba(140,199,255,.34);background:rgba(8,22,42,.68);font:700 10px/1.3 system-ui,sans-serif;letter-spacing:.14em;color:#cfe8ff}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:#9bd4ff;box-shadow:0 0 12px #9bd4ff;flex:none}
 .hero h1{font-size:clamp(32px,4.8vw,58px);line-height:1.45;font-weight:900;margin:18px 0 12px;text-shadow:0 3px 30px rgba(0,0,0,.55);text-wrap:balance}
@@ -167,11 +169,18 @@ html[lang=en] .hero h1{line-height:1.12;letter-spacing:-.02em}
 .search-key{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid #2a405a;border-radius:6px;background:#0f1c2c;color:#8ea4bd;font:600 11px/1 system-ui,sans-serif;pointer-events:none}
 .search input:focus + .search-key{display:none}
 .results-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:16px 2px 14px}
+.jump-top{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid #2a405a;border-radius:10px;background:#0d1827;color:#b7c9dc;font-size:12px;font-weight:600;white-space:nowrap}
+.jump-top:hover{border-color:#4f7fb5;color:#e4f1ff}
+.jump-top svg{width:15px;height:15px;flex:none}
 .results-bar .count{margin:0}
 .sort{display:inline-flex;align-items:center;gap:8px;color:#9db0c6;font-size:12.5px}
 .sort select{height:36px;padding:0 10px;border:1px solid #2a405a;border-radius:9px;background:#0d1827;color:#dbe9f8;font-size:12.5px;cursor:pointer}
 .sort select:hover{border-color:#4f7fb5}
-.filters{display:flex;overflow-x:auto;gap:8px;max-width:100%;padding:2px;scrollbar-width:thin;scrollbar-color:#2a405a transparent}
+.toolbar-bottom{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-width:0}
+.filters{display:flex;overflow-x:auto;gap:8px;max-width:100%;padding:2px;scrollbar-width:thin;scrollbar-color:#2a405a transparent;flex:1;min-width:0}
+.filters-fade{position:relative;flex:1;min-width:0;display:flex}
+.filters-fade[data-overflow=true]::after{content:"";position:absolute;top:0;bottom:0;inset-inline-end:0;width:44px;pointer-events:none;background:linear-gradient(to left,#0d1827,transparent)}
+html[dir=ltr] .filters-fade[data-overflow=true]::after{background:linear-gradient(to right,#0d1827,transparent)}
 .chip{border:1px solid #2a3d55;border-radius:10px;background:#132238;color:#bccde0;padding:8px 13px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
 .chip:hover{border-color:#4f7fb5;color:#e4f1ff}
 .chip[aria-pressed=true]{background:linear-gradient(180deg,#9bd3ff,#70b9ff);border-color:#8cc7ff;color:#06182c;box-shadow:0 8px 20px -10px rgba(80,160,255,.8)}
@@ -186,6 +195,10 @@ html[lang=en] .hero h1{line-height:1.12;letter-spacing:-.02em}
 @media(hover:hover){.card:hover::before{opacity:1}}
 .card:focus-within::before{opacity:1}
 .card-head{display:flex;align-items:center;gap:12px;min-width:0}
+.card-links{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;flex:none}
+.card-links a{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid transparent;color:#8fb0d0;transition:color .18s,background .18s,border-color .18s}
+.card-links a:hover{color:#dcefff;background:#16273e;border-color:#2f4763}
+.card-links svg{width:16px;height:16px}
 .logo{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:14px;background:linear-gradient(145deg,#e2f0ff,#a6caf3);border:1px solid #cfe6ff;color:#123f6e;font:800 17px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:-.02em}
 .titles{min-width:0;direction:ltr}
 html[dir=rtl] .titles{text-align:right}
@@ -282,6 +295,7 @@ html[dir=ltr] .titles{text-align:left}
   .hero-meta{gap:4px 12px;font-size:11px}
   .sort span{display:none}
   .nav a,.lang-toggle{padding:7px 10px}
+  .jump-top{padding:0 10px}
   .hero-copy{padding:24px 18px}
   .hero-actions a{min-height:44px;padding:0 15px;font-size:12.5px}
   .guide-card{padding:16px}
@@ -378,7 +392,10 @@ html[dir=ltr] .titles{text-align:left}
         <input type="search" id="search" placeholder="جست‌وجو در نام، سبک یا دستگاه…" aria-label="جست‌وجو در سایت‌ها" autocomplete="off" aria-keyshortcuts="/">
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
-      <div class="filters scroll-x" id="filters" role="group" aria-label="دسته‌بندی سایت‌ها" data-i18n-aria="filtersAria" tabindex="0"></div>
+      <div class="toolbar-bottom">
+        <div class="filters-fade" id="filters-fade"><div class="filters scroll-x" id="filters" role="group" aria-label="دسته‌بندی سایت‌ها" data-i18n-aria="filtersAria" tabindex="0"></div></div>
+        <button class="jump-top" type="button" id="jump-top" aria-label="بازگشت به بالای صفحه" data-i18n-aria="top"><span data-i18n="topShort">بالا</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
+      </div>
     </div>
     <div class="results-bar">
       <p class="count" id="count" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -859,7 +876,7 @@ const translations = {
     filtersAria: 'دسته‌بندی سایت‌ها',
     skip: 'پرش به فهرست',
     heroTitle: 'برای هر صفحه، <em>یک تصویر تازه.</em>',
-    heroText: 'وال‌گالری یک راهنمای جمع‌وجور برای پیدا کردن والپیپر است؛ ۵۰ منبع در ۸ دسته، از طبیعت و عکاسی تا مینیمال، انیمه و تصاویر متحرک. جست‌وجو کن و مستقیم به منبع اصلی برو.',
+    heroText: 'وال‌گالری یک راهنمای جمع‌وجور برای پیدا کردن والپیپر است؛ منابع متنوع در چند دسته، از طبیعت و عکاسی تا مینیمال، انیمه و تصاویر متحرک. جست‌وجو کن و مستقیم به منبع اصلی برو.',
     browse: 'مرور فهرست',
     before: 'پیش از دانلود',
     statSites: 'سایت والپیپر',
@@ -869,7 +886,7 @@ const translations = {
     notice: 'این فهرست بر اساس منابع معرفی‌شده گردآوری شده است. شرایط ثبت‌نام، دسترسی رایگان، کیفیت و مجوز هر تصویر ممکن است تغییر کند یا برای بعضی فایل‌ها متفاوت باشد؛ پیش از دانلود یا استفاده، شرایط همان سایت را بررسی کنید. بعضی سایت‌ها محتوای بزرگسال یا بخش پولی دارند.',
     guideHeading: 'راهنمای استفاده در سه قدم',
     guide1title: 'کشف کن',
-    guide1text: 'از میان ۵۰ منبع، نام یا سبک دلخواهت را جست‌وجو کن و دسته مناسب را انتخاب کن.',
+    guide1text: 'از میان منابع فهرست، نام یا سبک دلخواهت را جست‌وجو کن و دسته مناسب را انتخاب کن.',
     guide2title: 'مقایسه کن',
     guide2text: 'از عکاسی و هنر تا گیم و تصاویر متحرک، منبع مناسب دستگاهت را پیدا کن.',
     guide3title: 'آگاهانه انتخاب کن',
@@ -917,6 +934,8 @@ const translations = {
     footer: 'وال‌گالری · ساخته‌شده توسط Matrix Team',
     rights: 'نام و حقوق تصاویر متعلق به صاحبان آن‌هاست.',
     top: 'بازگشت به بالا',
+    topShort: 'بالا',
+    openLabel: 'باز کردن',
     count: n => `${num(n)} سایت نمایش داده می‌شود`
   },
   en: {
@@ -930,7 +949,7 @@ const translations = {
     filtersAria: 'Site categories',
     skip: 'Skip to directory',
     heroTitle: 'A fresh perspective <em>for every screen.</em>',
-    heroText: 'Wall Gallery is your curated starting point for finding a new background: 50 resources across 8 categories, from nature and photography to minimal art, anime and live wallpapers. Search, pick a style and go straight to the source.',
+    heroText: 'Wall Gallery is your curated starting point for finding a new background: a hand-picked set of resources across several categories, from nature and photography to minimal art, anime and live wallpapers. Search, pick a style and go straight to the source.',
     browse: 'Explore the directory',
     before: 'Before downloading',
     statSites: 'Wallpaper sites',
@@ -940,7 +959,7 @@ const translations = {
     notice: 'This directory is compiled from suggested sources. Registration requirements, free access, image quality and licenses may change or vary by file. Check each site’s terms before downloading or using an image. Some sites have paid sections or adult content.',
     guideHeading: 'How to use it in three steps',
     guide1title: 'Discover',
-    guide1text: 'Search 50 resources by name or style and choose a category that fits.',
+    guide1text: 'Search the listed resources by name or style and choose a category that fits.',
     guide2title: 'Compare',
     guide2text: 'From photography and art to gaming and live wallpapers, find a source for your device.',
     guide3title: 'Choose carefully',
@@ -988,6 +1007,8 @@ const translations = {
     footer: 'Wall Gallery · Built by Matrix Team',
     rights: 'Image names and rights belong to their respective owners.',
     top: 'Back to top',
+    topShort: 'Top',
+    openLabel: 'Open',
     count: n => `${num(n)} ${n === 1 ? 'site' : 'sites'} shown`
   }
 };
@@ -1012,11 +1033,27 @@ function platform(x, lng = lang) {
   if (lng === 'fa') return x.split('،').map(p => p.trim()).join('، ');
   return x.split('،').map(p => { const k = p.trim(); return platformEN[k] || k; }).join(', ');
 }
-function highlight(text, terms) {
-  const safe = esc(text);
-  if (!terms.length) return safe;
-  const pattern = terms.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|');
-  try { return safe.replace(new RegExp(`(${pattern})`, 'giu'), '<mark>$1</mark>'); } catch (e) { return safe; }
+function highlight(text, terms, raw = []) {
+  const source = String(text);
+  if (!terms.length) return esc(source);
+  const lower = source.toLowerCase();
+  const spans = [];
+  terms.forEach((term, i) => {
+    if (!term) return;
+    let from = 0, at;
+    while ((at = lower.indexOf(term, from)) !== -1) {
+      const end = at + term.length;
+      if (!spans.some(s => at < s[1] && end > s[0])) spans.push([at, end, raw[i] ?? term]);
+      from = end;
+    }
+  });
+  spans.sort((a, b) => a[0] - b[0]);
+  let out = '', pos = 0;
+  spans.forEach(([start, end, shown]) => {
+    out += esc(source.slice(pos, start)) + '<mark>' + esc(source.slice(start, end)) + '</mark>';
+    pos = end;
+  });
+  return out + esc(source.slice(pos));
 }
 function domainOf(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
 
@@ -1028,12 +1065,14 @@ function renderFilters() {
   $('#filters').innerHTML = categoryNames[lang].map(([key, title]) =>
     `<button class="chip" type="button" data-category="${key}" aria-pressed="${key === category}" aria-label="${esc(translations[lang].filterAria(countFor(key), title, key === 'all'))}">${esc(title)}<span class="n" aria-hidden="true">${num(countFor(key))}</span></button>`
   ).join('');
+  updateFade();
 }
 
 function render() {
   const labels = Object.fromEntries(categoryNames[lang]);
   const t = translations[lang];
   const terms = norm(query).replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const rawTerms = query.trim().split(/\s+/).filter(Boolean);
   const result = ITEMS.filter(x => {
     if (category !== 'all' && x.category !== category) return false;
     if (!terms.length) return true;
@@ -1056,7 +1095,8 @@ function render() {
     return `<article class="card">
       <div class="card-head">
         <div class="logo" aria-hidden="true">${esc(x.name.slice(0, 2).toUpperCase())}</div>
-        <div class="titles"><h3>${highlight(x.name, terms)}</h3><small dir="ltr">${highlight(domain, terms)}</small></div>
+        <div class="titles"><h3>${highlight(x.name, terms, rawTerms)}</h3><small dir="ltr">${highlight(domain, terms, rawTerms)}</small></div>
+        <span class="card-links"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.openLabel)}: ${esc(x.name)}" title="${esc(t.openLabel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 14v5H5V6h5"/></svg></a></span>
       </div>
       <div class="badges"><span class="badge">${esc(labels[x.category])}</span><span class="badge muted">${esc(platform(x.platform))}</span></div>
       <p class="desc">${esc(lang === 'fa' ? x.description : x.descriptionEN)}</p>
@@ -1099,6 +1139,8 @@ function setLanguage() {
   const sort = $('#sort');
   sort.setAttribute('aria-label', t.sortAria);
   [...sort.options].forEach(o => { const v = t['sort' + o.value.charAt(0).toUpperCase() + o.value.slice(1)]; if (v) o.textContent = v; });
+  sort.value = sortBy;
+  $('#search').value = query;
   const tw = $('#tw-title');
   if (tw) { tw.setAttribute('content', t.metaTitle); $('#tw-desc').setAttribute('content', t.metaDesc); }
   $('#total').textContent = num(ITEMS.length);
@@ -1106,6 +1148,12 @@ function setLanguage() {
   $('#live-total').textContent = num(ITEMS.filter(x => x.category === 'live').length);
   renderFilters();
   render();
+}
+
+function updateFade() {
+  const box = $('#filters'), fade = $('#filters-fade');
+  const hidden = box.scrollWidth - box.clientWidth - Math.abs(box.scrollLeft) > 4;
+  fade.dataset.overflow = hidden ? 'true' : 'false';
 }
 
 $('#lang-toggle').addEventListener('click', () => {
@@ -1119,6 +1167,7 @@ $('#filters').addEventListener('click', e => {
   if (!b) return;
   category = b.dataset.category;
   renderFilters();
+  updateFade();
   const chip = $(`#filters [data-category="${category}"]`);
   if (chip) chip.focus({preventScroll: true});
   else $('#filters').focus({preventScroll: true});
@@ -1140,6 +1189,10 @@ $('#filters').addEventListener('keydown', e => {
 
 $('#search').addEventListener('input', e => { query = e.target.value; render(); });
 
+$('#filters').addEventListener('scroll', updateFade, {passive: true});
+window.addEventListener('resize', updateFade, {passive: true});
+$('#jump-top').addEventListener('click', () => window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
+
 $('#sort').addEventListener('change', e => { sortBy = e.target.value; render(); });
 
 document.addEventListener('keydown', e => {
@@ -1159,6 +1212,7 @@ document.addEventListener('click', async e => {
     query = '';
     $('#search').value = '';
     renderFilters();
+    updateFade();
     render();
     $('#search').focus();
     return;
@@ -1191,6 +1245,7 @@ document.addEventListener('click', async e => {
 
 const yearEl = $('#year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+updateFade();
 try { setLanguage(); } catch (err) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
