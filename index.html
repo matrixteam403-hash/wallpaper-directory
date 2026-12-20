@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><script>try{if(localStorage.getItem('wallgallery-language')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>وال‌گالری | دایرکتوری سایت‌های والپیپر</title>
 <meta name="description" id="meta-desc" content="فهرست دسته‌بندی‌شده ۵۰ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.">
 <meta name="theme-color" content="#080b10">
@@ -70,6 +70,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
   .hero-stats > div{transition:transform .2s,border-color .2s,background .2s}
   @media(hover:hover){.hero-stats > div:hover{transform:translateY(-2px);border-color:rgba(150,200,255,.5);background:rgba(10,28,52,.85)}}
   .guide-card,.card{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+  .grid[data-quiet=true] .card{animation:none}
   .card:nth-child(3n+2){animation-delay:.05s}
   .card:nth-child(3n+3){animation-delay:.1s}
   .chip,.visit,.copy,.more-link,.clear-btn{transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s}
@@ -389,7 +390,7 @@ html[dir=ltr] .titles{text-align:left}
     <div class="toolbar">
       <div class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="search" placeholder="جست‌وجو در نام، سبک یا دستگاه…" aria-label="جست‌وجو در سایت‌ها" autocomplete="off" aria-keyshortcuts="/">
+        <input type="search" id="search" placeholder="جست‌وجو در نام، سبک یا دستگاه…" aria-label="جست‌وجو در سایت‌ها" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-keyshortcuts="/">
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
       <div class="toolbar-bottom">
@@ -1023,6 +1024,8 @@ const norm = s => String(s).toLowerCase()
 
 let category = 'all', query = '', lang = 'fa', sortBy = 'default';
 try { if (localStorage.getItem('wallgallery-language') === 'en') lang = 'en'; } catch (e) {}
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
 
 const ITEMS = DATA.map((x, i) => ({...x, descriptionEN: descriptionsEN[i] || ''}));
 const CAT_FA = Object.fromEntries(categoryNames.fa);
@@ -1090,6 +1093,7 @@ function render() {
   }
   const count = $('#count');
   count.textContent = t.count(result.length);
+
   $('#grid').innerHTML = result.length ? result.map(x => {
     const domain = domainOf(x.url);
     return `<article class="card">
@@ -1166,6 +1170,7 @@ $('#filters').addEventListener('click', e => {
   const b = e.target.closest('[data-category]');
   if (!b) return;
   category = b.dataset.category;
+  $('#grid').dataset.quiet = 'false';
   renderFilters();
   updateFade();
   const chip = $(`#filters [data-category="${category}"]`);
@@ -1187,7 +1192,11 @@ $('#filters').addEventListener('keydown', e => {
   if (next) { e.preventDefault(); next.focus(); }
 });
 
-$('#search').addEventListener('input', e => { query = e.target.value; render(); });
+$('#search').addEventListener('input', e => {
+  query = e.target.value;
+  $('#grid').dataset.quiet = 'true';
+  render();
+});
 
 $('#filters').addEventListener('scroll', updateFade, {passive: true});
 window.addEventListener('resize', updateFade, {passive: true});
@@ -1211,6 +1220,7 @@ document.addEventListener('click', async e => {
     category = 'all';
     query = '';
     $('#search').value = '';
+    $('#grid').dataset.quiet = 'false';
     renderFilters();
     updateFade();
     render();
