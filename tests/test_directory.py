@@ -24,4 +24,20 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('noopener noreferrer',html)
         self.assertIn('شرایط ثبت‌نام',html)
         self.assertTrue((ROOT/'icon.svg').exists())
+    def test_search_and_shortcuts(self):
+        html=(ROOT/'index.html').read_text()
+        self.assertIn("e.key === '/'",html)
+        self.assertIn("(e.ctrlKey || e.metaKey)",html)
+        self.assertIn('aria-keyshortcuts="/ Control+K Meta+K"',html)
+        self.assertIn('id="search-clear"',html)
+        self.assertIn('function highlight(text, terms, raw = [])',html)
+        self.assertIn('empty-query',html)
+    def test_bilingual_texts_match(self):
+        html=(ROOT/'index.html').read_text()
+        fa=html[html.find('  fa: {'):html.find('  en: {')]
+        en=html[html.find('  en: {'):html.find('};\n\nconst $')]
+        keys=lambda block: set(re.findall(r'^\s{4}(\w+):',block,re.M))
+        self.assertEqual(keys(fa),keys(en))
+        self.assertIn('dir="rtl"', html.split('<body')[0])
+
 if __name__=='__main__': unittest.main()
