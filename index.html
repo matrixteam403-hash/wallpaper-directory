@@ -266,7 +266,7 @@ html[dir=ltr] .titles{text-align:left}
 
 /* Tips and more */
 .extra{margin:8px 0 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;padding:24px;border:1px solid #223650;border-radius:20px;background:linear-gradient(160deg,#101b2b,#0c1522)}
-.extra > div:first-child{flex:1.5}
+.extra > div:first-child{grid-column:span 2}
 .extra h3{font-size:17px;font-weight:800;color:#f1f7ff;margin:8px 0 8px;line-height:1.5}
 .extra p{margin:0;color:#bfd0e2;font-size:13px;line-height:2}
 .tips-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
@@ -326,6 +326,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .guide-grid{grid-template-columns:1fr}
   .extra{grid-template-columns:1fr}
+  .extra > div:first-child{grid-column:auto}
 }
 @media(max-width:760px){
   .brand-name small{display:none}
@@ -486,6 +487,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span data-i18n="tips1">برای تصاویر موزه‌ای و عکس‌ها، مجوز هر اثر را جداگانه ببینید.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span data-i18n="tips2">برای والپیپر متحرک ممکن است نرم‌افزار جداگانه لازم باشد.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span data-i18n="tips3">رزولوشن واقعی و شرایط رایگان بودن از تصویری به تصویر دیگر متفاوت است.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span data-i18n="tipsPreview">روی تصویر هر کارت بزنید تا پیش‌نمایش بزرگ باز شود؛ با کلیدهای جهت‌دار جابه‌جا شوید و با Esc ببندید.</span></li>
       </ul>
     </div>
     <div class="more-box">
@@ -1002,6 +1004,7 @@ const translations = {
     clear: 'پاک کردن فیلترها',
     tipsTitle: 'چند نکته پیش از انتخاب',
     tips1: 'برای تصاویر موزه‌ای و عکس‌ها، مجوز هر اثر را جداگانه ببینید.',
+    tipsPreview: 'روی تصویر هر کارت بزنید تا پیش‌نمایش بزرگ باز شود؛ با کلیدهای جهت‌دار جابه‌جا شوید و با Esc ببندید.',
     tips2: 'برای والپیپر متحرک ممکن است نرم‌افزار جداگانه لازم باشد.',
     tips3: 'رزولوشن واقعی و شرایط رایگان بودن از تصویری به تصویر دیگر متفاوت است.',
     moreTitle: 'فهرست بیشتر',
@@ -1030,7 +1033,7 @@ const translations = {
     filterAria: (n, key, all) => all ? `${key}: همه دسته‌ها (${n})` : `${key}: ${n} سایت`,
     sortAria: 'مرتب‌سازی سایت‌ها',
     footer: 'وال‌گالری · ساخته‌شده توسط Matrix Team',
-    rights: 'نام و حقوق تصاویر متعلق به صاحبان آن‌هاست.',
+    rights: 'همه‌ی تصاویر و نام‌ها متعلق به صاحبانشان هستند؛ این فهرست فقط به سایت اصلی لینک می‌دهد.',
     top: 'بازگشت به بالا',
     topShort: 'بالا',
     openLabel: 'باز کردن',
@@ -1086,6 +1089,7 @@ const translations = {
     tips1: 'For museum images and photographs, check the license of each work individually.',
     tips2: 'Live wallpapers may need separate software to run.',
     tips3: 'Actual resolution and free-access terms vary from image to image.',
+    tipsPreview: 'Tap a card image to open the large preview; use the arrow keys to move and Esc to close.',
     moreTitle: 'More resources',
     moreText: 'Another curated collection of wallpaper resources on WallSync.',
     heroMetaAria: 'Directory highlights',
@@ -1112,7 +1116,7 @@ const translations = {
     filterAria: (n, key, all) => all ? `${key}: all categories (${n})` : `${key}: ${n} ${n === 1 ? 'site' : 'sites'}`,
     sortAria: 'Sort sites',
     footer: 'Wall Gallery · Built by Matrix Team',
-    rights: 'Image names and rights belong to their respective owners.',
+    rights: 'All images and names belong to their owners; this directory only links to the source sites.',
     top: 'Back to top',
     topShort: 'Top',
     openLabel: 'Open',
@@ -1163,17 +1167,22 @@ const THUMBS = {
 
 const FAVICONS = {
   '4kwallpapers.com': 1,
+  'dualmonitorbackgrounds.com': 1,
   'hdqwalls.com': 1,
   'hdwallpapers.in': 1,
   'maps.google.com': 1,
   'metmuseum.org': 1,
   'mylivewallpapers.com': 1,
   'pexels.com': 1,
+  'picjumbo.com': 1,
+  'pixground.com': 1,
   'simpledesktops.com': 1,
   'stocksnap.io': 1,
+  'uhdpaper.com': 1,
   'wall.alphacoders.com': 1,
   'wallnesthd.com': 1,
   'wallpaperflare.com': 1,
+  'wsupercars.com': 1,
   'xtrafondos.com': 1
 };
 
@@ -1227,6 +1236,10 @@ function renderFilters() {
   updateFade();
 }
 
+const cardCache = new Map();
+function cardKey(x, i, terms, labels, t) {
+  return [x.url, i, lang, terms.join(' '), labels[x.category], platform(x.platform), t.visit, t.copy, t.openLabel, t.previewLabel].join('|');
+}
 function render() {
   const labels = Object.fromEntries(categoryNames[lang]);
   const t = translations[lang];
@@ -1252,10 +1265,12 @@ function render() {
 
   visibleItems = result;
   $('#grid').innerHTML = result.length ? result.map((x, i) => {
+    const cached = cardCache.get(x.url);
+    if (cached && cached.key === cardKey(x, i, terms, labels, t)) return cached.html;
     const domain = domainOf(x.url);
     const hasThumb = !!THUMBS[domain];
     const hasFavicon = !hasThumb && !!FAVICONS[domain];
-    return `<article class="card">
+    const cardHtml = `<article class="card">
       <button class="card-thumb${hasThumb ? '' : ` no-image${hasFavicon ? ' has-favicon' : ''}`}" type="button" data-preview="${i}" aria-label="${esc(t.previewLabel)}: ${esc(x.name)}">
         ${hasFavicon ? `<img class="thumb-favicon" src="favicons/${esc(domain)}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">` : `<span class="thumb-fallback tone-${toneOf(domain)}" aria-hidden="true">${esc(initials(x.name))}</span>`}
         ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="" width="480" height="300" loading="lazy" decoding="async">` : ''}
@@ -1273,6 +1288,8 @@ function render() {
         <button class="copy" type="button" data-copy="${esc(x.url)}" aria-label="${esc(t.copy)}: ${esc(x.name)}">${esc(t.copy)}</button>
       </div>
     </article>`;
+    cardCache.set(x.url, {key: cardKey(x, i, terms, labels, t), html: cardHtml});
+    return cardHtml;
   }).join('') : `<div class="empty">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <strong>${esc(t.emptyTitle)}</strong><span>${esc(t.empty)}</span>${query.trim() ? `<span class="empty-query">“${esc(query.trim())}”</span>` : ''}
