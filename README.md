@@ -14,7 +14,9 @@
 - رابط دوزبانه FA/EN با ذخیره انتخاب زبان در مرورگر.
 - کلیدهای میان‌بر: `/` برای رفتن به جست‌وجو، `Esc` برای پاک کردن آن، و کلیدهای جهت برای جابه‌جایی بین دسته‌ها.
 - دسترس‌پذیری: فوکوس واضح، `aria-pressed` و `aria-live`، لینک پرش، کنتراست بالاتر با `prefers-contrast` و احترام به `prefers-reduced-motion`.
-- ریسپانسیو بدون سرریز افقی از ۳۲۰ تا ۱۴۴۰ پیکسل.
+- ریسپانسیو بدون سرریز افقی از ۳۲۰ پیکسل تا اولتراواید (تا ۲۵۶۰ آزمایش شد)، در هر دو زبان FA/EN و جهت RTL/LTR.
+- انیمیشن‌های ورود و هالهٔ ملایم که با `prefers-reduced-motion: reduce` کامل خاموش می‌شوند.
+- هدف‌های لمسی حداقل ۴۴ پیکسل روی دستگاه لمسی (دکمه‌های هدر و لینک‌های فوتر).
 - برجسته‌سازی عبارت جست‌وجو در کارت‌ها، استایل چاپ، و متادیتای Open Graph و Twitter و داده‌ی ساختاریافته.
 - بدون جاوااسکریپت، پیام کوتاه با لینک مخزن نمایش داده می‌شود.
 
@@ -24,7 +26,7 @@
 
 ## English
 
-A bilingual (Persian and English), responsive, static directory of 50 wallpaper resources. Open `index.html` directly. Free access, account requirements, image licenses and availability are not independently verified and may vary; check the source before use. Some sites have paid or adult content, and live wallpapers may need additional software.
+A bilingual (Persian and English), responsive, static directory of 50 wallpaper resources, tested without horizontal overflow from 320px to ultrawide (2560px) in both LTR and RTL. Open `index.html` directly. Free access, account requirements, image licenses and availability are not independently verified and may vary; check the source before use. Some sites have paid or adult content, and live wallpapers may need additional software.
 
 ## اجرا
 
