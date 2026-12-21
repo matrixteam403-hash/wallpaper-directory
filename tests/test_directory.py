@@ -56,6 +56,18 @@ class DirectoryTests(unittest.TestCase):
         # both languages carry the new labels
         for key in ('lastVisit','lastVisitAria','clearVisits','clearVisitsConfirm','visitsCleared'):
             self.assertEqual(len(re.findall(rf'^\s{{4}}{key}:',html,re.M)),2,key)
+        # round 13: fade masks the cut edge (opaque at the overflow edge)
+        self.assertIn('inset-inline-end:0;width:44px;pointer-events:none;background:linear-gradient(to right,#0d1827,transparent)',html)
+        self.assertIn('html[dir=ltr] .filters-fade::after{background:linear-gradient(to left,#0d1827,transparent)}',html)
+        # round 13: language switch disarms the two-click clear-visits button
+        self.assertIn('clearTimeout(armTimer);\n    delete clearVisits.dataset.armed;',html)
+        # round 13: updateFade listeners are registered once
+        self.assertEqual(html.count("addEventListener('scroll', updateFade"),1)
+        self.assertEqual(html.count("addEventListener('resize', updateFade"),1)
+        # round 13: lightbox swipe on touch devices
+        self.assertIn('touch-action:pan-y',html)
+        self.assertIn('const towardNext = rtl ? dx > 0 : dx < 0;',html)
+        self.assertIn('lightboxBox.addEventListener(\'pointercancel\'',html)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:

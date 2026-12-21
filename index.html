@@ -231,8 +231,8 @@ html[lang=en] .hero h1{line-height:1.12;letter-spacing:-.02em}
 .filters-fade{position:relative;flex:1;min-width:0;display:flex}
 .filters-fade{--fade:.9}
 .filters-fade[data-overflow=false]{--fade:0}
-.filters-fade::after{content:"";position:absolute;top:0;bottom:0;inset-inline-end:0;width:44px;pointer-events:none;background:linear-gradient(to left,#0d1827,transparent);opacity:var(--fade);transition:opacity .2s}
-html[dir=ltr] .filters-fade::after{background:linear-gradient(to right,#0d1827,transparent)}
+.filters-fade::after{content:"";position:absolute;top:0;bottom:0;inset-inline-end:0;width:44px;pointer-events:none;background:linear-gradient(to right,#0d1827,transparent);opacity:var(--fade);transition:opacity .2s}
+html[dir=ltr] .filters-fade::after{background:linear-gradient(to left,#0d1827,transparent)}
 .chip{border:1px solid #2a3d55;border-radius:10px;background:#132238;color:#bccde0;padding:8px 13px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .18s,border-color .18s,color .18s,transform .12s}
 .chip:hover{border-color:#4f7fb5;color:#e4f1ff}
 .chip[aria-pressed=true]{background:linear-gradient(180deg,#9bd3ff,#70b9ff);border-color:#8cc7ff;color:#06182c;box-shadow:0 8px 20px -10px rgba(80,160,255,.8)}
@@ -350,7 +350,7 @@ html[dir=ltr] .titles{text-align:left}
 .lightbox-close:hover{border-color:var(--blue);background:#16273e}
 .lightbox-close svg,.lightbox-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lightbox-stage{display:grid;place-items:center;min-height:0;min-width:0;position:relative;overflow:hidden}
-.lightbox-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;min-height:0;border-radius:14px;border:1px solid #2b4260;background:#0b1523;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
+.lightbox-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;min-height:0;border-radius:14px;border:1px solid #2b4260;background:#0b1523;box-shadow:0 30px 60px -24px rgba(0,0,0,.9);touch-action:pan-y}
 .lightbox-stage img.is-icon{max-width:min(64vw,192px);max-height:min(64vw,192px);width:192px;height:192px;object-fit:contain;background:linear-gradient(150deg,#122034,#0c1725);padding:32px;image-rendering:auto}
 .lightbox-fallback{width:min(100%,520px);max-height:100%;min-height:0;aspect-ratio:16/10;display:grid;place-items:center;border-radius:14px;border:1px solid #2b4260;color:#dceeff;font:800 56px/1 "Vazirmatn",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.5);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)}
 .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #2f4763;background:rgba(12,24,40,.85);color:#dceeff}
@@ -1554,6 +1554,8 @@ function setLanguage() {
   const clearVisits = $('#clear-visits');
   if (clearVisits) {
     clearVisits.hidden = !Object.keys(visits).length;
+    clearTimeout(armTimer);
+    delete clearVisits.dataset.armed;
     clearVisits.setAttribute('aria-label', t.clearVisits);
     const txt = clearVisits.querySelector('[data-i18n]');
     if (txt) txt.textContent = t.clearVisits;
@@ -1575,8 +1577,6 @@ function updateFade() {
   const hidden = box.scrollWidth - box.clientWidth - Math.abs(box.scrollLeft) > 4;
   fade.dataset.overflow = hidden ? 'true' : 'false';
 }
-$('#filters').addEventListener('scroll', updateFade, {passive: true});
-window.addEventListener('resize', updateFade);
 
 $('#lang-toggle').addEventListener('click', () => {
   lang = lang === 'fa' ? 'en' : 'fa';
@@ -1816,6 +1816,20 @@ $('#lightbox-img').addEventListener('error', () => {
 $('#lightbox-close').addEventListener('click', closePreview);
 $('#lightbox-prev').addEventListener('click', () => openPreview(previewIndex - 1));
 $('#lightbox-next').addEventListener('click', () => openPreview(previewIndex + 1));
+// موبایل: کشیدن انگشت روی پیش‌نمایش، تصویر بعدی/قبلی را نشان می‌دهد.
+let swipeX = null, swipeY = null;
+const lightboxBox = $('#lightbox');
+lightboxBox.addEventListener('pointerdown', e => { swipeX = e.clientX; swipeY = e.clientY; }, {passive: true});
+lightboxBox.addEventListener('pointerup', e => {
+  if (swipeX === null) return;
+  const dx = e.clientX - swipeX, dy = e.clientY - swipeY;
+  swipeX = swipeY = null;
+  if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const rtl = document.documentElement.dir === 'rtl';
+  const towardNext = rtl ? dx > 0 : dx < 0;
+  if (towardNext ? !$('#lightbox-next').disabled : !$('#lightbox-prev').disabled) openPreview(previewIndex + (towardNext ? 1 : -1));
+});
+lightboxBox.addEventListener('pointercancel', () => { swipeX = swipeY = null; });
 $('#lightbox').addEventListener('click', e => {
   const stage = e.target.closest('.lightbox-stage');
   if (e.target === $('#lightbox') || (stage && e.target === stage)) closePreview();
