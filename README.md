@@ -1,10 +1,27 @@
 # وال‌گالری | Wall Gallery
 
-![نمایی از سایت وال‌گالری](screenshot.png)
+![نمای دسکتاپ فارسی وال‌گالری](screenshots/desktop-fa.jpg)
+
+<table>
+  <tr>
+    <td><img src="screenshots/desktop-en.jpg" alt="نمای انگلیسی وال‌گالری" width="600"></td>
+    <td><img src="screenshots/mobile-fa.jpg" alt="نمای موبایل وال‌گالری" width="200"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="screenshots/lightbox.jpg" alt="پنجره‌ی بزرگ‌نمایی وال‌گالری" width="600"></td>
+  </tr>
+</table>
 
 ### [مشاهده سایت وال‌گالری ↗](https://matrixteam.cv/wallpaper-directory/)
 
 دایرکتوری مستقل ۵۰ منبع والپیپر، با رابط فارسی و انگلیسی، تم ذغالی تیره و آبی، جست‌وجو، هشت دسته و طراحی واکنش‌گرا. سایت کاملاً استاتیک است و فایل `index.html` مستقیم و بدون سرور هم باز می‌شود. فونت Vazirmatn به‌صورت محلی در پوشه `fonts` قرار دارد و هیچ منبع خارجی (CDN) بارگذاری نمی‌شود.
+
+## تصاویر سایت
+
+- دسکتاپ (فارسی): `screenshots/desktop-fa.jpg`
+- دسکتاپ (انگلیسی): `screenshots/desktop-en.jpg`
+- موبایل: `screenshots/mobile-fa.jpg`
+- پنجره‌ی بزرگ‌نمایی: `screenshots/lightbox.jpg`
 
 ## امکانات
 
