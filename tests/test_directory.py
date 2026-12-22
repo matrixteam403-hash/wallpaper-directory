@@ -99,6 +99,9 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn("  // The opener may have been rebuilt by a re-render; then focus the search box.\n  if (previewOpener && document.contains(previewOpener)) previewOpener.focus();\n  else if (previewOpener) $('#search').focus();", html)
         # first four cards load eagerly, the rest stay lazy
         self.assertEqual(html.count('loading="${i < 4 ? \'eager\' : \'lazy\'}"'), 2)
+        # lightbox nav buttons keep the 44px touch target on small screens
+        self.assertIn('.lightbox-nav{width:44px;height:44px}', html)
+        self.assertNotIn('.lightbox-nav{width:38px;height:38px}', html)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:
