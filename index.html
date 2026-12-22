@@ -1789,6 +1789,10 @@ function openPreview(i, opener) {
     setLightboxSrc(img, `favicons/${domain}.webp`);
     img.alt = x.name;
   } else {
+    // Cancel a pending load: it must not paint over the initials fallback.
+    lightboxSeq++;
+    img.style.transition = '';
+    img.style.opacity = '';
     img.hidden = true;
     img.removeAttribute('src');
     img.alt = '';
