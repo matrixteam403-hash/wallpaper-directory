@@ -64,6 +64,14 @@ class DirectoryTests(unittest.TestCase):
         # round 13: updateFade listeners are registered once
         self.assertEqual(html.count("addEventListener('scroll', updateFade"),1)
         self.assertEqual(html.count("addEventListener('resize', updateFade"),1)
+        # round 14: lightbox preloads neighbours so arrows/swipes feel instant
+        self.assertIn('function previewImageSrc(x)', html)
+        self.assertIn('function preloadPreview(i)', html)
+        self.assertIn('preloadPreview(previewIndex);', html)
+        # round 14: focus trap skips disabled prev/next at the ends
+        self.assertIn("!el.hidden && !el.disabled && el.offsetParent !== null", html)
+        # round 14: filter fade recomputed after the webfont loads
+        self.assertIn('document.fonts.ready.then(updateFade)', html)
         # round 13: lightbox swipe on touch devices
         self.assertIn('touch-action:pan-y',html)
         self.assertIn('const towardNext = rtl ? dx > 0 : dx < 0;',html)
