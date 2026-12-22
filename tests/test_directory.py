@@ -104,6 +104,8 @@ class DirectoryTests(unittest.TestCase):
         self.assertNotIn('.lightbox-nav{width:38px;height:38px}', html)
         # lightbox count announces navigation to screen readers
         self.assertIn('<span class="lightbox-count" id="lightbox-count" aria-live="polite"></span>', html)
+        # print stylesheet hides an open lightbox
+        self.assertIn('.filters-fade::after,.lightbox{display:none!important}', html)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:
