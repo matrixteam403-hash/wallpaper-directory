@@ -1054,6 +1054,7 @@ const translations = {
     prevLabel: 'تصویر قبلی',
     nextLabel: 'تصویر بعدی',
     previewLabel: 'بزرگ‌نمایی تصویر',
+    previewAlt: 'تصویر از صفحه‌ی اصلی',
     previewHint: 'با کلیدهای ← → جابه‌جا شوید و با Esc ببندید.',
     previewCount: (i, n) => `تصویر ${num(i)} از ${num(n)}`,
     previewNone: 'برای این سایت تصویر پیش‌نمایش نداریم.',
@@ -1155,6 +1156,7 @@ const translations = {
     prevLabel: 'Previous image',
     nextLabel: 'Next image',
     previewLabel: 'Enlarge preview',
+    previewAlt: 'screenshot of the homepage',
     previewHint: 'Use the arrow keys to move and Esc to close.',
     previewCount: (i, n) => `Image ${i} of ${n}`,
     previewNone: 'No preview image for this site.',
@@ -1252,25 +1254,37 @@ function nearWord(word, text) {
 }
 
 const THUMBS = {
+  '4kwallpapers.com': 1,
   'anime-pictures.net': 1,
   'applewalls.com': 1,
   'artic.edu': 1,
   'basicappleguy.com': 1,
   'desktophut.com': 1,
+  'dualmonitorbackgrounds.com': 1,
   'eso.org': 1,
   'facets.la': 1,
   'ghibli.jp': 1,
   'goodfon.com': 1,
+  'hdqwalls.com': 1,
+  'hdwallpapers.in': 1,
   'images.nasa.gov': 1,
+  'metmuseum.org': 1,
   'microsoft.design': 1,
   'moewalls.com': 1,
   'motionbgs.com': 1,
   'peapix.com': 1,
+  'pexels.com': 1,
   'phwalls.com': 1,
+  'picjumbo.com': 1,
+  'pixground.com': 1,
   'science.nasa.gov': 1,
-  'ultrawidewallpapers.net': 1,
+  'stocksnap.io': 1,
+  'uhdpaper.com': 1,
   'unsplash.com': 1,
+  'ultrawidewallpapers.net': 1,
+  'wall.alphacoders.com': 1,
   'wallhaven.cc': 1,
+  'wallnesthd.com': 1,
   'wallpapercave.com': 1,
   'wallpaperfeed.com': 1,
   'wallpaperhub.app': 1,
@@ -1280,7 +1294,10 @@ const THUMBS = {
   'wallpaperwaifu.com': 1,
   'wallscloud.net': 1,
   'wallspic.com': 1,
+  'wallwidgy.app': 1,
+  'wsupercars.com': 1,
   'xbox.com': 1,
+  'xtrafondos.com': 1,
   'zedge.net': 1
 };
 
@@ -1290,27 +1307,11 @@ const DOWN = {
 };
 
 const FAVICONS = {
-  '4kwallpapers.com': 1,
-  'dualmonitorbackgrounds.com': 1,
-  'hdqwalls.com': 1,
-  'hdwallpapers.in': 1,
   'maps.google.com': 1,
-  'metmuseum.org': 1,
   'mylivewallpapers.com': 1,
-  'pexels.com': 1,
-  'picjumbo.com': 1,
-  'pixground.com': 1,
   'simpledesktops.com': 1,
-  'stocksnap.io': 1,
-  'uhdpaper.com': 1,
-  'wall.alphacoders.com': 1,
-  'wallnesthd.com': 1,
-  'wallpaperflare.com': 1,
-  'wsupercars.com': 1,
-  'xtrafondos.com': 1,
-  'wallwidgy.app': 1
+  'wallpaperflare.com': 1
 };
-
 let category = 'all', query = '', lang = 'fa', sortBy = 'default', health = 'all';
 let visibleItems = [], previewIndex = -1, previewOpener = null;
 // Visits are counted in this browser only, per site URL, with the time of the last one.
@@ -1441,7 +1442,7 @@ function renderFilters() {
 
 const cardCache = new Map();
 function cardKey(x, i, terms, labels, t) {
-  return [x.url, i, lang, terms.join(' '), labels[x.category], platform(x.platform), t.visit, t.copy, t.openLabel, t.previewLabel, t.share, DOWN[domainOf(x.url)], countOf(x.url), visits[x.url] && visits[x.url].at, topVisits()].join('|');
+  return [x.url, i, lang, terms.join(' '), labels[x.category], platform(x.platform), t.visit, t.copy, t.openLabel, t.previewLabel, t.previewAlt, t.share, DOWN[domainOf(x.url)], countOf(x.url), visits[x.url] && visits[x.url].at, topVisits()].join('|');
 }
 function render() {
   const labels = Object.fromEntries(categoryNames[lang]);
@@ -1494,8 +1495,8 @@ function render() {
     const downNote = down ? `<p class="broken-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><strong>${esc(t.brokenTitle)}</strong>${esc(t.broken(downDate))}</span></p>` : '';
     const cardHtml = `<article class="card${down ? ' broken' : ''}">
       <button class="card-thumb${hasThumb ? '' : ` no-image${hasFavicon ? ' has-favicon' : ''}`}" type="button" data-preview="${i}" aria-label="${esc(t.previewLabel)}: ${esc(x.name)}">
-        ${hasFavicon ? `<img class="thumb-favicon" src="favicons/${esc(domain)}.webp" alt="" width="64" height="64" loading="lazy" decoding="async">` : `<span class="thumb-fallback tone-${toneOf(domain)}" aria-hidden="true">${esc(initials(x.name))}</span>`}
-        ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="" width="480" height="300" loading="lazy" decoding="async">` : ''}
+        ${hasFavicon ? `<img class="thumb-favicon" src="favicons/${esc(domain)}.webp" alt="${esc(x.name)}" width="64" height="64" loading="lazy" decoding="async">` : `<span class="thumb-fallback tone-${toneOf(domain)}" aria-hidden="true">${esc(initials(x.name))}</span>`}
+        ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="${esc(`${x.name} — ${t.previewAlt}`)}" width="480" height="300" loading="lazy" decoding="async">` : ''}
         <span class="thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6m6 9-3.5-3.5"/></svg></span>
       </button>
       <div class="card-head">
@@ -1755,10 +1756,10 @@ function openPreview(i, opener) {
   fallback.hidden = true;
   if (THUMBS[domain]) {
     setLightboxSrc(img, `thumbs/${domain}.webp`);
-    img.alt = `${t.previewLabel}: ${x.name}`;
+    img.alt = `${x.name} — ${t.previewAlt}`;
   } else if (FAVICONS[domain]) {
     setLightboxSrc(img, `favicons/${domain}.webp`);
-    img.alt = `${t.previewLabel}: ${x.name}`;
+    img.alt = x.name;
   } else {
     img.hidden = true;
     img.removeAttribute('src');

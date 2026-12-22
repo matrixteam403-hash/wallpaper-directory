@@ -73,6 +73,16 @@ class DirectoryTests(unittest.TestCase):
         for host in fav_hosts:
             self.assertFalse(host in hosts,host)
             self.assertTrue((ROOT/'favicons'/f'{host}.webp').exists(),host)
+        # screenshots: THUMBS map matches the files on disk, mostly real captures
+        self.assertGreaterEqual(len(hosts),40)
+        self.assertEqual(len(hosts),len(list((ROOT/'thumbs').glob('*.webp'))))
+        self.assertIn('ultrawidewallpapers.net',hosts)
+        self.assertIn('4kwallpapers.com',hosts)
+        # alt text: previewAlt in both languages, used on card thumb and lightbox
+        self.assertEqual(len(re.findall(r'^\s{4}previewAlt:',html,re.M)),2,'previewAlt')
+        self.assertIn('alt="${esc(`${x.name} — ${t.previewAlt}`)}"',html)
+        self.assertIn('img.alt = `${x.name} — ${t.previewAlt}`;',html)
+        self.assertIn('alt="${esc(x.name)}"',html)
     def test_search_and_shortcuts(self):
         html=(ROOT/'index.html').read_text()
         self.assertIn("e.key === '/'",html)
