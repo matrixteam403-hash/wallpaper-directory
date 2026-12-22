@@ -72,6 +72,10 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn("!el.hidden && !el.disabled && el.offsetParent !== null", html)
         # round 14: filter fade recomputed after the webfont loads
         self.assertIn('document.fonts.ready.then(updateFade)', html)
+        # lightbox reserves the right box: 480x300 for screenshots, 64x64 for icons
+        self.assertIn('img.width = THUMBS[domain] ? 480 : 64;', html)
+        self.assertIn('img.height = THUMBS[domain] ? 300 : 64;', html)
+        self.assertIn('<img id="lightbox-img" alt="" width="480" height="300" decoding="async">', html)
         # round 13: lightbox swipe on touch devices
         self.assertIn('touch-action:pan-y',html)
         self.assertIn('const towardNext = rtl ? dx > 0 : dx < 0;',html)

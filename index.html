@@ -594,7 +594,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
   </div>
   <div class="lightbox-stage">
     <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="تصویر قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-    <img id="lightbox-img" alt="" width="480" height="300">
+    <img id="lightbox-img" alt="" width="480" height="300" decoding="async">
     <div class="lightbox-fallback" id="lightbox-fallback" aria-hidden="true" hidden></div>
     <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="تصویر بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
@@ -1769,6 +1769,9 @@ function openPreview(i, opener) {
   $('#lightbox-link').setAttribute('aria-label', `${t.visit}: ${x.name}`);
   const fallback = $('#lightbox-fallback');
   fallback.hidden = true;
+  // Reserve the right box: screenshots are 480x300, icons are 64x64.
+  img.width = THUMBS[domain] ? 480 : 64;
+  img.height = THUMBS[domain] ? 300 : 64;
   if (THUMBS[domain]) {
     setLightboxSrc(img, `thumbs/${domain}.webp`);
     img.alt = `${x.name} — ${t.previewAlt}`;
