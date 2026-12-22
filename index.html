@@ -1895,6 +1895,9 @@ $('#lightbox').addEventListener('keydown', e => {
   }
 });
 
+// If the hero image fails, the blurred mini background underneath stays.
+$('#hero-img').addEventListener('error', e => { e.currentTarget.hidden = true; });
+
 let timer, toastSeq = 0, armTimer;
 function showToast(msg) {
   const toast = $('#toast');
