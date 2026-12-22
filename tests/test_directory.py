@@ -72,6 +72,10 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn("!el.hidden && !el.disabled && el.offsetParent !== null", html)
         # round 14: filter fade recomputed after the webfont loads
         self.assertIn('document.fonts.ready.then(updateFade)', html)
+        # lightbox: a stale slower load must not overwrite a newer image
+        self.assertIn('let lightboxSeq = 0;', html)
+        self.assertIn('const seq = ++lightboxSeq;', html)
+        self.assertIn('if (seq !== lightboxSeq) return;', html)
         # lightbox reserves the right box: 480x300 for screenshots, 64x64 for icons
         self.assertIn('img.width = THUMBS[domain] ? 480 : 64;', html)
         self.assertIn('img.height = THUMBS[domain] ? 300 : 64;', html)

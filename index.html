@@ -1723,11 +1723,16 @@ $('#grid').addEventListener('error', e => {
 }, true);
 
 // Soft swap: hide at once, load the new image, then fade it in.
+// A sequence number stops an older, slower load from overwriting a newer one
+// when the user arrows through several images in quick succession.
+let lightboxSeq = 0;
 function setLightboxSrc(img, src) {
   img.hidden = false;
   if (img.getAttribute('src') === src) return;
+  const seq = ++lightboxSeq;
   const next = new Image();
   const apply = () => {
+    if (seq !== lightboxSeq) return;
     img.style.transition = 'none';
     img.style.opacity = '0';
     img.src = src;
