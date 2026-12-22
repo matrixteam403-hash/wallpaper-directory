@@ -95,6 +95,8 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn("if (e.target.closest('button, a')) { swipeX = swipeY = null; return; }", html)
         # lightbox: a failed image switches the count to the no-preview text
         self.assertIn("  // Match the no-image branch: the count says there is no preview.\n  $('#lightbox-count').textContent = translations[lang].previewNone;", html)
+        # lightbox: a rebuilt opener sends focus to the search box on close
+        self.assertIn("  // The opener may have been rebuilt by a re-render; then focus the search box.\n  if (previewOpener && document.contains(previewOpener)) previewOpener.focus();\n  else if (previewOpener) $('#search').focus();", html)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:

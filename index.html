@@ -1825,7 +1825,9 @@ function closePreview() {
   box.hidden = true;
   document.documentElement.style.overflow = '';
   previewIndex = -1;
-  if (previewOpener) previewOpener.focus();
+  // The opener may have been rebuilt by a re-render; then focus the search box.
+  if (previewOpener && document.contains(previewOpener)) previewOpener.focus();
+  else if (previewOpener) $('#search').focus();
   previewOpener = null;
 }
 
