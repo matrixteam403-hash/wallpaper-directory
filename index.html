@@ -1495,8 +1495,8 @@ function render() {
     const downNote = down ? `<p class="broken-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><strong>${esc(t.brokenTitle)}</strong>${esc(t.broken(downDate))}</span></p>` : '';
     const cardHtml = `<article class="card${down ? ' broken' : ''}">
       <button class="card-thumb${hasThumb ? '' : ` no-image${hasFavicon ? ' has-favicon' : ''}`}" type="button" data-preview="${i}" aria-label="${esc(t.previewLabel)}: ${esc(x.name)}">
-        ${hasFavicon ? `<img class="thumb-favicon" src="favicons/${esc(domain)}.webp" alt="${esc(x.name)}" width="64" height="64" loading="lazy" decoding="async">` : `<span class="thumb-fallback tone-${toneOf(domain)}" aria-hidden="true">${esc(initials(x.name))}</span>`}
-        ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="${esc(`${x.name} — ${t.previewAlt}`)}" width="480" height="300" loading="lazy" decoding="async">` : ''}
+        ${hasFavicon ? `<img class="thumb-favicon" src="favicons/${esc(domain)}.webp" alt="${esc(x.name)}" width="64" height="64" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">` : `<span class="thumb-fallback tone-${toneOf(domain)}" aria-hidden="true">${esc(initials(x.name))}</span>`}
+        ${hasThumb ? `<img src="thumbs/${esc(domain)}.webp" alt="${esc(`${x.name} — ${t.previewAlt}`)}" width="480" height="300" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">` : ''}
         <span class="thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6m6 9-3.5-3.5"/></svg></span>
       </button>
       <div class="card-head">

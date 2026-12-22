@@ -97,6 +97,8 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn("  // Match the no-image branch: the count says there is no preview.\n  $('#lightbox-count').textContent = translations[lang].previewNone;", html)
         # lightbox: a rebuilt opener sends focus to the search box on close
         self.assertIn("  // The opener may have been rebuilt by a re-render; then focus the search box.\n  if (previewOpener && document.contains(previewOpener)) previewOpener.focus();\n  else if (previewOpener) $('#search').focus();", html)
+        # first four cards load eagerly, the rest stay lazy
+        self.assertEqual(html.count('loading="${i < 4 ? \'eager\' : \'lazy\'}"'), 2)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:
