@@ -108,6 +108,8 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('.filters-fade::after,.lightbox{display:none!important}', html)
         # a failed hero image hides itself, leaving the mini background
         self.assertIn("// If the hero image fails, the blurred mini background underneath stays.\n$('#hero-img').addEventListener('error', e => { e.currentTarget.hidden = true; });", html)
+        # render closes an open preview when the list shrinks past it
+        self.assertIn("  // If the list shrank past the open preview, close it instead of pointing at the wrong site.\n  if (!$('#lightbox').hidden && previewIndex >= visibleItems.length) closePreview();", html)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:

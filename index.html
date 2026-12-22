@@ -1520,6 +1520,8 @@ function render() {
     <strong>${esc(t.emptyTitle)}</strong><span>${esc(t.empty)}</span>${query.trim() ? `<span class="empty-query">“${esc(query.trim())}”</span>` : ''}
     <button class="clear-btn" type="button" data-clear>${esc(t.clear)}</button>
   </div>`;
+  // If the list shrank past the open preview, close it instead of pointing at the wrong site.
+  if (!$('#lightbox').hidden && previewIndex >= visibleItems.length) closePreview();
 }
 
 function setLanguage() {
