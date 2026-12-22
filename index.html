@@ -1850,6 +1850,8 @@ $('#lightbox-img').addEventListener('error', () => {
   fallback.setAttribute('role', 'img');
   fallback.setAttribute('aria-label', `${translations[lang].previewLabel}: ${x.name}`);
   fallback.textContent = initials(x.name);
+  // Match the no-image branch: the count says there is no preview.
+  $('#lightbox-count').textContent = translations[lang].previewNone;
 });
 $('#lightbox-close').addEventListener('click', closePreview);
 $('#lightbox-prev').addEventListener('click', () => openPreview(previewIndex - 1));
