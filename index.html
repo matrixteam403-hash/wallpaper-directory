@@ -1808,6 +1808,11 @@ function openPreview(i, opener) {
 function closePreview() {
   const box = $('#lightbox');
   if (box.hidden) return;
+  // Cancel a pending load: a slow image must not paint after the box closes.
+  lightboxSeq++;
+  const img = $('#lightbox-img');
+  img.style.transition = '';
+  img.style.opacity = '';
   box.hidden = true;
   document.documentElement.style.overflow = '';
   previewIndex = -1;

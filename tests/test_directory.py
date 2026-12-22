@@ -76,6 +76,9 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('let lightboxSeq = 0;', html)
         self.assertIn('const seq = ++lightboxSeq;', html)
         self.assertIn('if (seq !== lightboxSeq) return;', html)
+        # lightbox: closing cancels a pending load and resets the fade styles
+        self.assertIn('  // Cancel a pending load: a slow image must not paint after the box closes.\n  lightboxSeq++;', html)
+        self.assertIn("  img.style.transition = '';\n  img.style.opacity = '';\n  box.hidden = true;", html)
         # lightbox reserves the right box: 480x300 for screenshots, 64x64 for icons
         self.assertIn('img.width = THUMBS[domain] ? 480 : 64;', html)
         self.assertIn('img.height = THUMBS[domain] ? 300 : 64;', html)
