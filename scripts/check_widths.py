@@ -4,10 +4,14 @@ os.environ.setdefault("LD_LIBRARY_PATH", os.path.expanduser("~/libs-wall/usr/lib
 os.environ.setdefault("FONTCONFIG_FILE", str(Path(__file__).resolve().parent / "fonts.conf"))
 from playwright.sync_api import sync_playwright
 
-for w in (1280, 320, 390, 1440):
+for lang in ("fa", "en"):
+  for w in (320, 390, 768, 1440):
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--disable-crashpad"])
-        pg = b.new_page(viewport={"width": w, "height": 900})
+        ctx = b.new_context(viewport={"width": w, "height": 900})
+        pg = ctx.new_page()
+        if lang == "en":
+            pg.add_init_script("try{localStorage.setItem('wallgallery-language','en')}catch(e){}")
         errs = []
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -25,6 +29,7 @@ for w in (1280, 320, 390, 1440):
                   overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
                   scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth};
         }""")
-        print(w, json.dumps(d), "consoleErrors:", errs[:3])
+        print(lang, w, json.dumps(d), "consoleErrors:", errs[:3])
+        ctx.close()
         b.close()
 print("done")

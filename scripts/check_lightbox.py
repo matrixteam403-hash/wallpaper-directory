@@ -4,7 +4,7 @@ os.environ.setdefault("LD_LIBRARY_PATH", os.path.expanduser("~/libs-wall/usr/lib
 os.environ.setdefault("FONTCONFIG_FILE", str(Path(__file__).resolve().parent / "fonts.conf"))
 from playwright.sync_api import sync_playwright
 
-for w in (320, 390, 1440):
+for w in (320, 390, 768, 1440):
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--disable-crashpad"])
         pg = b.new_page(viewport={"width": w, "height": 900})

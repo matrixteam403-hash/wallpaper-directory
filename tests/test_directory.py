@@ -125,6 +125,34 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('alt="${esc(`${x.name} — ${t.previewAlt}`)}"',html)
         self.assertIn('img.alt = `${x.name} — ${t.previewAlt}`;',html)
         self.assertIn('alt="${esc(x.name)}"',html)
+    def test_deep_links_a11y_and_errors(self):
+        html = (ROOT/'index.html').read_text()
+        # round 15: search, category, sort and status live in the URL and come back from it
+        for key in ('URL_KEYS', 'readUrlState', 'syncUrl', 'applyUrlState', "addEventListener('popstate', applyUrlState)"):
+            self.assertIn(key, html)
+        self.assertIn("history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash)", html)
+        self.assertEqual(html.count('  syncUrl();'), 6)
+        # filter chips follow the visual direction in RTL
+        self.assertIn("if (e.key === 'ArrowRight') next = chips[rtl ? i - 1 : i + 1];", html)
+        self.assertIn("else if (e.key === 'ArrowLeft') next = chips[rtl ? i + 1 : i - 1];", html)
+        self.assertNotIn("if (e.key === 'ArrowRight') next = chips[i + 1];", html)
+        # lightbox: page behind is inert, and arrows stop at the ends instead of wrapping
+        self.assertIn('function setPageInert(on)', html)
+        self.assertIn("['header.header', 'main', 'footer.footer', '.skip']", html)
+        self.assertIn('function stepPreview(d)', html)
+        self.assertIn("if (next < 0 || next >= visibleItems.length) return;", html)
+        self.assertIn("else if (e.key === 'ArrowRight') { e.preventDefault(); stepPreview(rtl ? -1 : 1); }", html)
+        self.assertIn("$('#lightbox-next').addEventListener('click', () => stepPreview(1));", html)
+        self.assertNotIn('openPreview(previewIndex + 1)', html)
+        self.assertNotIn('openPreview(previewIndex - 1)', html)
+        # clear-filter button shows a focus ring
+        self.assertIn('.clear-btn:focus-visible{outline:2px solid #9fd2ff;outline-offset:2px}', html)
+        self.assertEqual(html.count('animation:chip-in'), 1)
+        # startup failure shows a message and a reload button
+        for key in ('loadErrorTitle', 'loadError', 'reload'):
+            self.assertEqual(len(re.findall(rf'^\s{{4}}{key}:', html, re.M)), 2, key)
+        self.assertIn('<div class="empty" role="alert">', html)
+        self.assertIn("if (e.target.closest('[data-reload]')) { location.reload(); return; }", html)
     def test_search_and_shortcuts(self):
         html=(ROOT/'index.html').read_text()
         self.assertIn("e.key === '/'",html)
