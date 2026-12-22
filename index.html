@@ -1728,8 +1728,13 @@ $('#grid').addEventListener('error', e => {
 let lightboxSeq = 0;
 function setLightboxSrc(img, src) {
   img.hidden = false;
-  if (img.getAttribute('src') === src) return;
+  // Re-selecting the shown image must also cancel any pending load for another one.
   const seq = ++lightboxSeq;
+  if (img.getAttribute('src') === src) {
+    img.style.transition = '';
+    img.style.opacity = '';
+    return;
+  }
   const next = new Image();
   const apply = () => {
     if (seq !== lightboxSeq) return;

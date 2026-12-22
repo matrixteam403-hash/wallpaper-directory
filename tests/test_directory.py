@@ -76,6 +76,8 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('let lightboxSeq = 0;', html)
         self.assertIn('const seq = ++lightboxSeq;', html)
         self.assertIn('if (seq !== lightboxSeq) return;', html)
+        # lightbox: re-selecting the shown image also cancels a pending load
+        self.assertIn("  // Re-selecting the shown image must also cancel any pending load for another one.\n  const seq = ++lightboxSeq;\n  if (img.getAttribute('src') === src) {", html)
         # lightbox: closing cancels a pending load and resets the fade styles
         self.assertIn('  // Cancel a pending load: a slow image must not paint after the box closes.\n  lightboxSeq++;', html)
         self.assertIn("  img.style.transition = '';\n  img.style.opacity = '';\n  box.hidden = true;", html)
