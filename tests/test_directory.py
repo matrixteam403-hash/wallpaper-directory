@@ -87,6 +87,8 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('touch-action:pan-y',html)
         self.assertIn('const towardNext = rtl ? dx > 0 : dx < 0;',html)
         self.assertIn('lightboxBox.addEventListener(\'pointercancel\'',html)
+        # lightbox swipe starts on the stage only, not on buttons or links
+        self.assertIn("if (e.target.closest('button, a')) { swipeX = swipeY = null; return; }", html)
         favs=re.search(r'const FAVICONS = \{(.*?)\};',html,re.S).group(1)
         fav_hosts=re.findall(r"'([^']+)': 1",favs)
         for host in fav_hosts:

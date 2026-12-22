@@ -1848,7 +1848,11 @@ $('#lightbox-next').addEventListener('click', () => openPreview(previewIndex + 1
 // موبایل: کشیدن انگشت روی پیش‌نمایش، تصویر بعدی/قبلی را نشان می‌دهد.
 let swipeX = null, swipeY = null;
 const lightboxBox = $('#lightbox');
-lightboxBox.addEventListener('pointerdown', e => { swipeX = e.clientX; swipeY = e.clientY; }, {passive: true});
+// A swipe starts on the stage only: pressing a button or link must not navigate.
+lightboxBox.addEventListener('pointerdown', e => {
+  if (e.target.closest('button, a')) { swipeX = swipeY = null; return; }
+  swipeX = e.clientX; swipeY = e.clientY;
+}, {passive: true});
 lightboxBox.addEventListener('pointerup', e => {
   if (swipeX === null) return;
   const dx = e.clientX - swipeX, dy = e.clientY - swipeY;
