@@ -161,6 +161,21 @@ class DirectoryTests(unittest.TestCase):
         self.assertIn('id="search-clear"',html)
         self.assertIn('function highlight(text, terms, raw = [])',html)
         self.assertIn('empty-query',html)
+    def test_seo_metadata_and_structured_data(self):
+        html = (ROOT/'index.html').read_text()
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+        self.assertEqual(re.search(r'<meta property="og:url" content="([^"]+)"', html).group(1), canonical)
+        self.assertEqual(re.search(r'<meta name="twitter:card" content="([^"]+)"', html).group(1), 'summary_large_image')
+        self.assertEqual(re.search(r'<meta name="twitter:site" content="([^"]+)"', html).group(1), '@MatrixTeam403')
+        schemas = [json.loads(block) for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        website = next(schema for schema in schemas if schema.get('@type') == 'WebSite')
+        graph = next(schema for schema in schemas if '@graph' in schema)
+        self.assertEqual(website['url'], canonical)
+        self.assertEqual(website['inLanguage'], ['fa', 'en'])
+        nodes = {item['@type']: item for item in graph['@graph']}
+        self.assertEqual(nodes['WebPage']['url'], canonical)
+        self.assertEqual(nodes['WebPage']['publisher']['@id'], nodes['Organization']['@id'])
+        self.assertIn('https://github.com/matrixteam403-hash', nodes['Organization']['sameAs'])
     def test_bilingual_texts_match(self):
         html=(ROOT/'index.html').read_text()
         fa=html[html.find('  fa: {'):html.find('  en: {')]
