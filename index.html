@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8"><script>try{if(localStorage.getItem('wallgallery-language')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>وال‌گالری | دایرکتوری سایت‌های والپیپر</title>
-<meta name="description" id="meta-desc" content="فهرست دسته‌بندی‌شده ۵۶ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.">
+<meta name="description" id="meta-desc" content="فهرست دسته‌بندی‌شده ۸۷ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.">
 <meta name="theme-color" content="#080b10">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://matrixteam.cv/wallpaper-directory/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wall Gallery">
 <meta property="og:title" id="og-title" content="وال‌گالری | دایرکتوری سایت‌های والپیپر">
-<meta property="og:description" id="og-desc" content="فهرست دسته‌بندی‌شده ۵۶ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.">
+<meta property="og:description" id="og-desc" content="فهرست دسته‌بندی‌شده ۸۷ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.">
 <meta property="og:url" content="https://matrixteam.cv/wallpaper-directory/">
 <meta property="og:locale" id="og-locale" content="fa_IR">
 <meta property="og:locale:alternate" content="en_US">
@@ -18,12 +18,12 @@
 <meta property="og:image:alt" content="Wall Gallery directory preview">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" id="tw-title" content="وال‌گالری | دایرکتوری سایت‌های والپیپر">
-<meta name="twitter:description" id="tw-desc" content="فهرست دسته‌بندی‌شده ۵۶ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.">
+<meta name="twitter:description" id="tw-desc" content="فهرست دسته‌بندی‌شده ۸۷ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.">
 <meta name="twitter:image" content="https://matrixteam.cv/wallpaper-directory/screenshot.png">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Matrix Team">
 <meta name="format-detection" content="telephone=no">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wall Gallery","alternateName":"وال‌گالری","url":"https://matrixteam.cv/wallpaper-directory/","inLanguage":["fa","en"],"description":"A bilingual directory of 56 wallpaper sources.","publisher":{"@type":"Organization","name":"Matrix Team","url":"https://github.com/matrixteam403-hash"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Wall Gallery","alternateName":"وال‌گالری","url":"https://matrixteam.cv/wallpaper-directory/","inLanguage":["fa","en"],"description":"A bilingual directory of 87 wallpaper sources.","publisher":{"@type":"Organization","name":"Matrix Team","url":"https://github.com/matrixteam403-hash"}}</script>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="preload" href="./fonts/Vazirmatn-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./hero.webp" as="image" type="image/webp" fetchpriority="high">
@@ -421,6 +421,95 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
   .hero-copy{padding:22px 14px}
   .card{padding:15px}
 }
+/* Design refresh 2026-12-29: borderless surfaces, edge-to-edge mobile, no horizontal overflow */
+:root{--surface:#0f1826;--surface-2:#131f30;--surface-hover:#16243a;--gutter:24px;--ease:cubic-bezier(.2,.7,.2,1)}
+html,body{max-width:100%;overflow-x:clip}
+body{background:radial-gradient(ellipse 80% 50% at 50% -10%,#14294a 0,transparent 55%),radial-gradient(ellipse 60% 40% at 100% 30%,rgba(59,140,242,.08),transparent 60%),var(--bg);background-attachment:fixed;letter-spacing:.005em}
+main,.grid,.card,.hero-copy{min-width:0;max-width:100%}
+.wrap{width:min(100% - var(--gutter)*2,1320px)}
+/* header: no hard rule, a soft fade instead */
+.header{border-bottom:0;background:linear-gradient(180deg,rgba(8,11,16,.92),rgba(8,11,16,.78));box-shadow:0 10px 30px -22px rgba(0,0,0,.9)}
+.nav a,.lang-toggle{border-color:transparent;background:rgba(255,255,255,.06);border-radius:999px;padding-inline:14px}
+.nav a:hover,.lang-toggle:hover{border-color:transparent;background:rgba(109,184,255,.16)}
+.brand-icon{border:0}
+/* hero: one frame, no outline */
+.hero{border:0;border-radius:28px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.hero-stats > div{border:0;background:rgba(6,16,30,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:16px}
+.eyebrow{border:0;background:rgba(8,22,42,.72)}
+.secondary{border:0;background:rgba(255,255,255,.1)}
+.secondary:hover{border:0;background:rgba(255,255,255,.16)}
+/* notice: tinted, no box line */
+.notice{border:0;border-radius:18px;background:linear-gradient(180deg,rgba(255,190,80,.1),rgba(255,190,80,.05))}
+/* guide + extra + faq: surfaces instead of frames */
+.guide-card{border:0;background:var(--surface);border-radius:18px}
+.guide-card:hover{border:0;background:var(--surface-hover)}
+.guide-num{border:0}
+.extra{border:0;background:var(--surface);border-radius:24px}
+.more-box{border:0;background:var(--surface-2)}
+.faq{border-top:0}
+.faq-item{border:0;background:var(--surface-2);border-radius:14px}
+.faq-item summary::after{border:0;background:rgba(109,184,255,.12)}
+/* toolbar: borderless panel, inner controls as soft fills */
+.toolbar{border:0;background:var(--surface);border-radius:20px;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.search input{border-color:transparent;background:#0a121e}
+.search input:focus{border-color:var(--blue)}
+.search-key{border:0;background:#16243a}
+.chip{border-color:transparent;background:#16233a;border-radius:999px}
+.chip:hover{border-color:transparent;background:#1c2d48}
+.chip[aria-pressed=true]{border-color:transparent}
+.quick,.jump-top,.clear-visits,.sort select{border-color:transparent;background:var(--surface)}
+.quick{border-radius:999px}
+.quick-btn{border-radius:999px}
+.quick-btn[aria-pressed=true]{border-color:transparent}
+.jump-top,.clear-visits{border-radius:999px}
+/* cards: elevated surface, no outline; thumbnail sits flush */
+.card{border:0;border-radius:20px;background:linear-gradient(170deg,var(--surface-2),var(--surface) 70%);box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 14px 30px -22px rgba(0,0,0,.9);gap:12px}
+.card:focus-within{border:0;box-shadow:0 0 0 2px rgba(109,184,255,.55),0 14px 30px -22px rgba(0,0,0,.9)}
+@media(hover:hover){.card:hover{border:0;background:linear-gradient(170deg,#172740,var(--surface-hover) 70%);box-shadow:0 26px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(109,184,255,.18)}}
+.card-thumb,.card-thumb.no-image{border:0;border-radius:14px}
+.card-thumb img{transition:opacity .35s ease,transform .5s var(--ease)}
+@media(hover:hover){.card-thumb:hover img:not(.thumb-favicon){transform:scale(1.045)}}
+.card-thumb .thumb-zoom{border:0}
+.card-links a:hover,.card-links button:hover{border-color:transparent}
+.logo{border:0}
+.badge,.badge.muted{border:0}
+.copy{border:0;background:rgba(255,255,255,.06)}
+.copy:hover{border:0;background:rgba(109,184,255,.16)}
+.visit{border-radius:12px}
+.empty{border:0;background:var(--surface)}
+.empty-query{border:0}
+.card.broken{border:0;box-shadow:0 0 0 1px rgba(255,196,92,.28)}
+.broken-note{border:0}
+.visits{border:0}
+.titles h3{letter-spacing:-.005em}
+.desc{color:#c0cfdf;line-height:1.95}
+.grid{gap:18px}
+/* footer: spacing, not a rule */
+.footer{border-top:0;margin-top:8px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.02))}
+/* lightbox chrome */
+.lightbox-close,.lightbox-nav,.lightbox-nav:disabled{border-color:transparent}
+.lightbox-stage img,.lightbox-fallback{border:0}
+@media(max-width:1240px){.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}}
+/* mobile: edge-to-edge bands, no side frames */
+@media(max-width:700px){
+  :root{--gutter:14px}
+  .wrap{width:calc(100% - var(--gutter)*2)}
+  .hero,.toolbar,.notice,.extra{margin-inline:calc(var(--gutter)*-1);border-radius:0}
+  .hero{margin-top:0;box-shadow:none}
+  .notice{margin-top:0;padding-inline:var(--gutter)}
+  .toolbar{padding:10px var(--gutter);box-shadow:none;background:rgba(15,24,38,.9)}
+  .extra{padding:22px var(--gutter)}
+  .hero-copy{padding:30px var(--gutter) 28px}
+  .grid{gap:14px}
+  .card{border-radius:18px}
+  .results-bar{margin-inline:0}
+}
+@media(max-width:480px){.hero-copy{padding:26px var(--gutter) 24px}}
+@media(max-width:360px){
+  :root{--gutter:12px}
+  .wrap{width:calc(100% - var(--gutter)*2)}
+  .hero-copy{padding:22px var(--gutter)}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
@@ -449,7 +538,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://matrixteam.cv/#organization", "name": "Matrix Team", "url": "https://matrixteam.cv/", "logo": "https://matrixteam.cv/og-card.png", "sameAs": ["https://t.me/matrixteam403", "https://x.com/MatrixTeam403", "https://www.instagram.com/matrixteam403/", "https://github.com/matrixteam403-hash", "https://youtube.com/@matrixteam-403"]}, {"@type": "WebPage", "@id": "https://matrixteam.cv/wallpaper-directory/#webpage", "url": "https://matrixteam.cv/wallpaper-directory/", "name": "وال‌گالری | دایرکتوری سایت‌های والپیپر", "description": "وال‌گالری | دایرکتوری سایت‌های والپیپر", "inLanguage": "fa", "publisher": {"@id": "https://matrixteam.cv/#organization"}, "isPartOf": {"@type": "WebSite", "@id": "https://matrixteam.cv/#website", "url": "https://matrixteam.cv/", "name": "Matrix Team"}}]}</script>
 </head>
 <body id="top">
-<noscript><div class="wrap"><p class="noscript" dir="rtl">فهرست کامل ۵۶ سایت بدون جاوااسکریپت نمایش داده نمی‌شود. لطفاً جاوااسکریپت را روشن کنید یا مستقیم از <a href="https://github.com/matrixteam403-hash/wallpaper-directory">مخزن گیت‌هاب</a> دیدن کنید.</p></div></noscript>
+<noscript><div class="wrap"><p class="noscript" dir="rtl">فهرست کامل ۸۷ سایت بدون جاوااسکریپت نمایش داده نمی‌شود. لطفاً جاوااسکریپت را روشن کنید یا مستقیم از <a href="https://github.com/matrixteam403-hash/wallpaper-directory">مخزن گیت‌هاب</a> دیدن کنید.</p></div></noscript>
 <a class="skip" href="#directory" data-i18n="skip">پرش به فهرست</a>
 <header class="header">
   <div class="wrap header-inner">
@@ -472,7 +561,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
     <div class="hero-copy">
       <div class="eyebrow"><i></i> <span dir="ltr" lang="en">MATRIX TEAM · WALLPAPER DIRECTORY</span></div>
       <h1 id="hero-title" data-i18n="heroTitle">برای هر صفحه، <em>یک تصویر تازه.</em></h1>
-      <p data-i18n="heroText">وال‌گالری یک راهنمای جمع‌وجور برای پیدا کردن والپیپر است؛ ۵۶ منبع در ۸ دسته، از طبیعت و عکاسی تا مینیمال، انیمه و تصاویر متحرک. جست‌وجو کن و مستقیم به منبع اصلی برو.</p>
+      <p data-i18n="heroText">وال‌گالری یک راهنمای جمع‌وجور برای پیدا کردن والپیپر است؛ ۸۷ منبع در ۸ دسته، از طبیعت و عکاسی تا مینیمال، انیمه و تصاویر متحرک. جست‌وجو کن و مستقیم به منبع اصلی برو.</p>
       <ul class="hero-meta" data-i18n-aria="heroMetaAria" aria-label="ویژگی‌های فهرست">
         <li data-i18n="metaFree">بدون نیاز به ثبت‌نام برای مرور</li>
         <li data-i18n="metaLang">رابط فارسی و انگلیسی</li>
@@ -483,9 +572,9 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
         <a class="secondary" href="#notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span data-i18n="before">پیش از دانلود</span></a>
       </div>
       <div class="hero-stats">
-        <div><b id="total">۵۶</b><span data-i18n="statSites">سایت والپیپر</span></div>
+        <div><b id="total">۸۷</b><span data-i18n="statSites">سایت والپیپر</span></div>
         <div><b id="cat-total">۸</b><span data-i18n="statCategories">دسته‌بندی موضوعی</span></div>
-        <div><b id="live-total">۷</b><span data-i18n="statLive">منبع متحرک</span></div>
+        <div><b id="live-total">۱۰</b><span data-i18n="statLive">منبع متحرک</span></div>
       </div>
     </div>
   </section>
@@ -499,7 +588,7 @@ html[dir=rtl] .lightbox-prev svg,html[dir=rtl] .lightbox-next svg{transform:scal
     <div class="guide-head"><span class="kicker" dir="ltr" lang="en">HOW IT WORKS</span><h2 id="guide-title" data-i18n="guideHeading">راهنمای استفاده در سه قدم</h2></div>
     <p class="guide-lead" data-i18n="guideLead">سه قدم کوتاه تا انتخاب یک والپیپر مناسب: پیدا کن، مقایسه کن و با آگاهی دانلود کن.</p>
     <div class="guide-grid">
-      <article class="guide-card"><span class="guide-num">01</span><div><h3 data-i18n="guide1title">کشف کن</h3><p data-i18n="guide1text">از میان ۵۶ منبع، نام یا سبک دلخواهت را جست‌وجو کن و دسته مناسب را انتخاب کن.</p></div></article>
+      <article class="guide-card"><span class="guide-num">01</span><div><h3 data-i18n="guide1title">کشف کن</h3><p data-i18n="guide1text">از میان ۸۷ منبع، نام یا سبک دلخواهت را جست‌وجو کن و دسته مناسب را انتخاب کن.</p></div></article>
       <article class="guide-card"><span class="guide-num">02</span><div><h3 data-i18n="guide2title">مقایسه کن</h3><p data-i18n="guide2text">از عکاسی و هنر تا گیم و تصاویر متحرک، منبع مناسب دستگاهت را پیدا کن.</p></div></article>
       <article class="guide-card"><span class="guide-num">03</span><div><h3 data-i18n="guide3title">آگاهانه انتخاب کن</h3><p data-i18n="guide3text">پیش از دانلود، اندازه، مجوز و رایگان بودن هر تصویر را در سایت اصلی بررسی کن.</p></div></article>
     </div>
@@ -744,6 +833,27 @@ const DATA = [
     "category": "general"
   },
   {
+    "name": "Walli",
+    "url": "https://walliapp.com",
+    "description": "والپیپرهای هنری گوشی از هنرمندان مستقل؛ با بخش متحرک، دوتایی و تغییر بر اساس ساعت روز.",
+    "platform": "موبایل",
+    "category": "general"
+  },
+  {
+    "name": "dharmx/walls",
+    "url": "https://github.com/dharmx/walls",
+    "description": "یکی از پرستاره‌ترین مجموعه‌های والپیپر گیت‌هاب؛ صدها تصویر دسته‌بندی‌شده در پوشه‌های موضوعی.",
+    "platform": "دسکتاپ",
+    "category": "general"
+  },
+  {
+    "name": "makccr/wallpapers",
+    "url": "https://github.com/makccr/wallpapers",
+    "description": "مخزن گیت‌هاب با والپیپرهای عمدتاً 4K و بالاتر در دسته‌های طبیعت، فضا، شهر و هنر.",
+    "platform": "دسکتاپ، اولتراواید",
+    "category": "general"
+  },
+  {
     "name": "Unsplash",
     "url": "https://unsplash.com/wallpapers",
     "description": "عکس‌های طبیعت، معماری و مینیمال؛ برخی تصاویر Unsplash+ پولی هستند.",
@@ -775,6 +885,48 @@ const DATA = [
     "name": "Pixabay",
     "url": "https://pixabay.com/images/search/wallpaper/",
     "description": "عکس‌ها و تصویرسازی‌های رایگان با مجوز Pixabay برای پس‌زمینه گوشی و دسکتاپ.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Burst by Shopify",
+    "url": "https://www.shopify.com/stock-photos/wallpapers",
+    "description": "بیش از ۵۰۰ عکس والپیپر رایگان و باکیفیت از بانک تصویر Burst شاپیفای.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Life of Pix",
+    "url": "https://www.lifeofpix.com",
+    "description": "عکس‌های رایگان با وضوح بالا از عکاسان حرفه‌ای، بدون نیاز به ثبت‌نام.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Gratisography",
+    "url": "https://gratisography.com",
+    "description": "عکس‌های رایگان، خلاقانه و متفاوت برای پس‌زمینه‌هایی که شبیه عکس‌های استوک معمولی نیستند.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Kaboompics",
+    "url": "https://kaboompics.com",
+    "description": "عکس‌های رایگان با پالت رنگ هر تصویر؛ مناسب پس‌زمینه‌های هماهنگ و آرام.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Nat Geo Photo of the Day",
+    "url": "https://www.nationalgeographic.com/photo-of-the-day",
+    "description": "عکس منتخب روز نشنال جئوگرافیک؛ طبیعت، حیات‌وحش و سفر با کیفیت مستند.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Wikimedia Commons POTD",
+    "url": "https://commons.wikimedia.org/wiki/Commons:Picture_of_the_day",
+    "description": "عکس منتخب روز ویکی‌مدیا کامنز با مجوز آزاد و آرشیو چندساله.",
     "platform": "دسکتاپ، موبایل",
     "category": "photo"
   },
@@ -821,6 +973,34 @@ const DATA = [
     "category": "minimal"
   },
   {
+    "name": "Aesthetic Wallpapers",
+    "url": "https://github.com/D3Ext/aesthetic-wallpapers",
+    "description": "مجموعه متن‌باز والپیپرهای زیبا و مینیمال در گیت‌هاب با مجوز MIT.",
+    "platform": "دسکتاپ",
+    "category": "minimal"
+  },
+  {
+    "name": "Nordic Wallpapers",
+    "url": "https://github.com/linuxdotexe/nordic-wallpapers",
+    "description": "والپیپرهای هماهنگ با پالت رنگ Nord برای دسکتاپ‌های مینیمال و لینوکسی.",
+    "platform": "دسکتاپ",
+    "category": "minimal"
+  },
+  {
+    "name": "Catppuccin Mocha Walls",
+    "url": "https://github.com/orangci/walls-catppuccin-mocha",
+    "description": "مجموعه بزرگ والپیپر با پالت رنگ Catppuccin Mocha در گیت‌هاب.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "minimal"
+  },
+  {
+    "name": "Gruvbox Wallpapers",
+    "url": "https://github.com/AngelJumbo/gruvbox-wallpapers",
+    "description": "والپیپرهای گرم و رترو با پالت رنگ Gruvbox؛ دسته‌بندی‌شده و به‌روز.",
+    "platform": "دسکتاپ",
+    "category": "minimal"
+  },
+  {
     "name": "PhWalls",
     "url": "https://phwalls.com",
     "description": "آرشیو والپیپرهای پیش‌فرض گوشی‌ها و سیستم‌عامل‌ها.",
@@ -863,6 +1043,41 @@ const DATA = [
     "category": "stock"
   },
   {
+    "name": "elementary OS Wallpapers",
+    "url": "https://github.com/elementary/wallpapers",
+    "description": "والپیپرهای رسمی سیستم‌عامل elementary OS؛ عکس‌های طبیعت با مجوز آزاد.",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
+    "name": "Pop!_OS Wallpapers",
+    "url": "https://github.com/pop-os/wallpapers",
+    "description": "والپیپرهای رسمی Pop!_OS از System76؛ فضا، طبیعت و طرح‌های گرافیکی.",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
+    "name": "Fedora Wallpapers",
+    "url": "https://fedoraproject.org/wiki/Wallpapers",
+    "description": "والپیپرهای رسمی و منتخب هر نسخه فدورا، از نسخه‌های قدیمی تا جدیدترین.",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
+    "name": "KDE Plasma Wallpapers",
+    "url": "https://github.com/KDE/plasma-workspace-wallpapers",
+    "description": "والپیپرهای رسمی محیط دسکتاپ KDE Plasma (مخزن آینه رسمی KDE در گیت‌هاب).",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "GNOME Backgrounds",
+    "url": "https://github.com/GNOME/gnome-backgrounds",
+    "description": "پس‌زمینه‌های رسمی GNOME با نسخه روشن و تیره (آینه رسمی مخزن GitLab گنوم).",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
     "name": "Ultra Wide Wallpapers",
     "url": "https://ultrawidewallpapers.net",
     "description": "مجموعه مخصوص نمایشگرهای عریض و فوق‌عریض.",
@@ -874,6 +1089,20 @@ const DATA = [
     "url": "https://www.dualmonitorbackgrounds.com",
     "description": "والپیپرهای عریض برای چیدمان دو مانیتور.",
     "platform": "دو مانیتوره",
+    "category": "wide"
+  },
+  {
+    "name": "WallpapersWide",
+    "url": "https://wallpaperswide.com",
+    "description": "بیش از ۳۰ هزار والپیپر UHD منتخب برای نمایشگرهای واید، اولتراواید و چندمانیتوره.",
+    "platform": "اولتراواید، دسکتاپ، موبایل",
+    "category": "wide"
+  },
+  {
+    "name": "WallpaperFusion",
+    "url": "https://www.wallpaperfusion.com",
+    "description": "والپیپرهای چندمانیتوره و پانوراما از سازندگان DisplayFusion؛ با فیلتر تعداد صفحه.",
+    "platform": "دو مانیتوره، اولتراواید",
     "category": "wide"
   },
   {
@@ -902,6 +1131,20 @@ const DATA = [
     "url": "https://www.wsupercars.com/wallpapers/",
     "description": "تصاویر خودروها، سوپراسپرت‌ها و طرح‌های مفهومی.",
     "platform": "دسکتاپ، موبایل، اولتراواید",
+    "category": "gaming"
+  },
+  {
+    "name": "Zerochan",
+    "url": "https://www.zerochan.net",
+    "description": "آرشیو بزرگ تصاویر انیمه با برچسب‌گذاری دقیق شخصیت و سری؛ مناسب والپیپر.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "gaming"
+  },
+  {
+    "name": "pixiv",
+    "url": "https://www.pixiv.net/en/",
+    "description": "بزرگ‌ترین جامعه آنلاین تصویرسازان انیمه و مانگا؛ هنر اصلی از خود هنرمندان.",
+    "platform": "دسکتاپ، موبایل",
     "category": "gaming"
   },
   {
@@ -954,6 +1197,48 @@ const DATA = [
     "category": "art"
   },
   {
+    "name": "NASA APOD",
+    "url": "https://apod.nasa.gov/apod/",
+    "description": "تصویر نجومی روز ناسا با توضیح یک ستاره‌شناس؛ آرشیو از سال ۱۹۹۵.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "NOIRLab Images",
+    "url": "https://noirlab.edu/public/images/",
+    "description": "تصاویر رصدخانه‌های NOIRLab از کهکشان‌ها و سحابی‌ها با کیفیت بالا و مجوز آزاد.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "NASA JPL Images",
+    "url": "https://www.jpl.nasa.gov/images/",
+    "description": "گالری تصاویر آزمایشگاه پیشرانش جت ناسا؛ مریخ، سیارات و فضاپیماها.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "Rijksmuseum",
+    "url": "https://www.rijksmuseum.nl/en",
+    "description": "آثار نقاشی کلاسیک هلند با وضوح بالا؛ بسیاری از تصاویر برای دانلود آزادند.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "Lexica",
+    "url": "https://lexica.art",
+    "description": "گالری و موتور جست‌وجوی تصاویر ساخته‌شده با هوش مصنوعی به همراه پرامپت.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "PromptHero",
+    "url": "https://prompthero.com",
+    "description": "گالری تصاویر هوش مصنوعی (Midjourney، Stable Diffusion و…) با پرامپت هر تصویر.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
     "name": "MoeWalls",
     "url": "https://moewalls.com",
     "description": "والپیپرهای متحرک در سبک انیمه، گیم و فانتزی.",
@@ -1001,6 +1286,27 @@ const DATA = [
     "description": "نرم‌افزار رایگان و متن‌باز والپیپر متحرک برای ویندوز با گالری طرح‌های آماده.",
     "platform": "دسکتاپ",
     "category": "live"
+  },
+  {
+    "name": "WinDynamicDesktop",
+    "url": "https://github.com/t1m0thyj/WinDynamicDesktop",
+    "description": "برنامه رایگان و متن‌باز ویندوز که والپیپر را مثل macOS با ساعت روز عوض می‌کند.",
+    "platform": "دسکتاپ",
+    "category": "live"
+  },
+  {
+    "name": "Plash",
+    "url": "https://sindresorhus.com/plash",
+    "description": "برنامه مک برای قرار دادن هر وب‌سایت به‌عنوان والپیپر زنده دسکتاپ.",
+    "platform": "دسکتاپ",
+    "category": "live"
+  },
+  {
+    "name": "24 Hour Wallpaper",
+    "url": "https://24hourwallpaper.com",
+    "description": "والپیپرهای پویای هماهنگ با طلوع و غروب خورشید برای مک، ویندوز و آیفون.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "live"
   }
 ];
 const descriptionsEN = [
@@ -1023,29 +1329,51 @@ const descriptionsEN = [
 'Mobile wallpapers and artwork; some content may be paid.',
 'A large archive of wallpapers and backgrounds, organized by topic, for phone, tablet and desktop.',
 'An Android app with original wallpapers by the Backdrops team and the community; some packs are paid.',
+'Artist-made phone wallpapers with live, dual and time-of-day collections; free on iPhone and Android.',
+'One of the most-starred wallpaper collections on GitHub, with hundreds of images sorted into themed folders.',
+'A GitHub repo of mostly 4K-and-up wallpapers: nature, space, cities and art, downloadable in bulk.',
 'Nature, architecture and minimal photography; some Unsplash+ images are paid.',
 'High-quality photos with search by topic and orientation.',
 'Photography, textures and abstract backgrounds.',
 'Travel, nature and lifestyle photography.',
 'Free photos and illustrations under the Pixabay license for phone and desktop backgrounds.',
+'500+ free high-resolution wallpaper photos from Shopify\'s Burst stock library.',
+'Free high-resolution photos from professional photographers, no sign-up needed.',
+'Quirky, creative free photos for backgrounds that don\'t look like typical stock.',
+'Free photos with a colour palette for each image, handy for calm, matching backgrounds.',
+'National Geographic\'s daily featured photo: nature, wildlife and travel at documentary quality.',
+'Wikimedia Commons\' freely licensed picture of the day, with a multi-year archive.',
 'Minimal and geometric art for a calm desktop.',
 'A searchable gallery of minimal and artistic wallpapers.',
 'Aesthetic, pastel, dark and cartoon designs.',
 'Independent Apple-inspired designs and original wallpapers.',
 'Designer wallpapers for mobile, tablet and desktop.',
 'Geometric and abstract art by Justin Maller.',
+'An open-source GitHub collection of aesthetic, minimal wallpapers (MIT licensed).',
+'Wallpapers matched to the Nord colour palette, made for minimal and Linux desktops.',
+'A large GitHub collection of wallpapers in the Catppuccin Mocha palette.',
+'Warm, retro wallpapers in the Gruvbox palette, sorted by theme and kept up to date.',
 'An archive of default phone and operating-system wallpapers.',
 'Wallpapers for Apple devices and operating systems.',
 'Images for Windows, Surface, Xbox and Bing.',
 'Wallpapers released by the Microsoft design team.',
 'Daily images and curated photo collections.',
 'Microsoft’s official app for Windows and Mac that sets a new Bing image as your background every day.',
+'Official elementary OS wallpapers: openly licensed nature photography.',
+'Official Pop!_OS wallpapers from System76: space, nature and graphic designs.',
+'Fedora\'s official and supplemental wallpapers for every release, old and new.',
+'Official KDE Plasma desktop wallpapers (KDE\'s official GitHub mirror).',
+'Official GNOME backgrounds with light and dark variants (GNOME\'s mirror of its GitLab repo).',
 'Wallpapers for wide and ultrawide monitors.',
 'Wide wallpapers for dual-monitor setups.',
+'30K+ curated UHD wallpapers for widescreen, ultrawide and multi-monitor setups.',
+'Multi-monitor and panoramic wallpapers from the makers of DisplayFusion, filterable by screen count.',
 'Anime image archive with search and categories.',
 'Official Studio Ghibli archive with selected film stills.',
 'Official Xbox and gaming wallpaper gallery.',
 'Cars, supercars and concept vehicles.',
+'A large anime image board with precise character and series tags, great for wallpapers.',
+'The largest online community of anime and manga illustrators; original art straight from the artists.',
 'NASA mission photos, planets and space imagery.',
 'Images and resources about the James Webb Space Telescope.',
 'Astronomy and night-sky imagery from the European Southern Observatory.',
@@ -1053,13 +1381,22 @@ const descriptionsEN = [
 'Museum artworks; check each work’s license and Open Access status.',
 'Art collection; check the license and download terms for each work.',
 'Hubble Space Telescope wallpapers from the European Space Agency, under a Creative Commons license.',
+'NASA\'s Astronomy Picture of the Day with an astronomer\'s explanation; archive back to 1995.',
+'High-resolution, openly licensed images of galaxies and nebulae from NOIRLab\'s observatories.',
+'NASA JPL\'s image gallery: Mars, the planets and spacecraft.',
+'High-resolution Dutch masterpieces; many images are free to download.',
+'A gallery and search engine for AI-generated images, with their prompts.',
+'A gallery of AI images (Midjourney, Stable Diffusion and more) with the prompt for each one.',
 'Animated wallpapers in anime, gaming and fantasy styles.',
 'Animated backgrounds in a wide range of styles.',
 'A gallery of animated wallpapers across many themes.',
 'Animated wallpapers featuring anime, games and cars.',
 'A gallery of animated wallpapers in various themes.',
 'Paid live-wallpaper software for Windows with over a million free designs on the Steam Workshop.',
-'Free, open-source live-wallpaper software for Windows with a gallery of ready-made designs.'
+'Free, open-source live-wallpaper software for Windows with a gallery of ready-made designs.',
+'Free, open-source Windows app that changes the wallpaper with the time of day, like macOS.',
+'A Mac app that makes any website your live desktop wallpaper.',
+'Dynamic wallpapers synced to sunrise and sunset, for Mac, Windows and iPhone.'
 ];
 
 const categoryNames = {
@@ -1072,7 +1409,7 @@ const platformEN = {'دسکتاپ':'Desktop','موبایل':'Mobile','اولتر
 const translations = {
   fa: {
     metaTitle: 'وال‌گالری | دایرکتوری سایت‌های والپیپر',
-    metaDesc: 'فهرست دسته‌بندی‌شده ۵۶ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.',
+    metaDesc: 'فهرست دسته‌بندی‌شده ۸۷ سایت والپیپر برای گوشی، دسکتاپ، اولتراواید و تصاویر متحرک؛ با رابط فارسی و انگلیسی.',
     brandAria: 'وال‌گالری، بازگشت به بالای صفحه',
     brand: 'وال‌گالری',
     nav: 'مرور فهرست',
@@ -1177,7 +1514,7 @@ const translations = {
   },
   en: {
     metaTitle: 'Wall Gallery | Wallpaper Directory',
-    metaDesc: 'A curated directory of 56 wallpaper sites for phones, desktops, ultrawide monitors and live wallpapers, in Persian and English.',
+    metaDesc: 'A curated directory of 87 wallpaper sites for phones, desktops, ultrawide monitors and live wallpapers, in Persian and English.',
     brandAria: 'Wall Gallery, back to top',
     brand: 'Wall Gallery',
     nav: 'Explore',
@@ -1311,8 +1648,10 @@ function nearWord(word, text) {
 }
 
 const THUMBS = {
+  '24hourwallpaper.com': 1,
   '4kwallpapers.com': 1,
   'anime-pictures.net': 1,
+  'apod.nasa.gov': 1,
   'applewalls.com': 1,
   'artic.edu': 1,
   'basicappleguy.com': 1,
@@ -1322,23 +1661,33 @@ const THUMBS = {
   'facets.la': 1,
   'ghibli.jp': 1,
   'goodfon.com': 1,
+  'gratisography.com': 1,
   'hdqwalls.com': 1,
   'hdwallpapers.in': 1,
   'images.nasa.gov': 1,
+  'jpl.nasa.gov': 1,
+  'kaboompics.com': 1,
+  'lexica.art': 1,
+  'lifeofpix.com': 1,
   'metmuseum.org': 1,
   'microsoft.design': 1,
   'moewalls.com': 1,
   'motionbgs.com': 1,
+  'nationalgeographic.com': 1,
   'peapix.com': 1,
   'pexels.com': 1,
   'phwalls.com': 1,
   'picjumbo.com': 1,
   'pixground.com': 1,
+  'prompthero.com': 1,
+  'rijksmuseum.nl': 1,
   'science.nasa.gov': 1,
+  'shopify.com': 1,
+  'sindresorhus.com': 1,
   'stocksnap.io': 1,
   'uhdpaper.com': 1,
-  'unsplash.com': 1,
   'ultrawidewallpapers.net': 1,
+  'unsplash.com': 1,
   'wall.alphacoders.com': 1,
   'wallhaven.cc': 1,
   'wallnesthd.com': 1,
@@ -1364,10 +1713,19 @@ const DOWN = {
 };
 
 const FAVICONS = {
+  'commons.wikimedia.org': 1,
+  'fedoraproject.org': 1,
+  'github.com': 1,
   'maps.google.com': 1,
   'mylivewallpapers.com': 1,
+  'noirlab.edu': 1,
+  'pixiv.net': 1,
   'simpledesktops.com': 1,
-  'wallpaperflare.com': 1
+  'walliapp.com': 1,
+  'wallpaperflare.com': 1,
+  'wallpaperfusion.com': 1,
+  'wallpaperswide.com': 1,
+  'zerochan.net': 1
 };
 let category = 'all', query = '', lang = 'fa', sortBy = 'default', health = 'all';
 let visibleItems = [], previewIndex = -1, previewOpener = null;

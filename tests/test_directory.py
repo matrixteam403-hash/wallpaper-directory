@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 class DirectoryTests(unittest.TestCase):
     def test_data(self):
         data = json.loads((ROOT/'data.json').read_text())
-        self.assertEqual(len(data), 56)
-        self.assertEqual(len({x['url'] for x in data}), 56)
+        self.assertEqual(len(data), 87)
+        self.assertEqual(len({x["url"] for x in data}), 87)
         self.assertEqual({x['category'] for x in data}, {'general','photo','minimal','stock','wide','gaming','art','live'})
         for item in data:
             self.assertTrue(all(item.get(k) for k in ('name','url','description','platform','category')))
@@ -176,6 +176,20 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(nodes['WebPage']['url'], canonical)
         self.assertEqual(nodes['WebPage']['publisher']['@id'], nodes['Organization']['@id'])
         self.assertIn('https://github.com/matrixteam403-hash', nodes['Organization']['sameAs'])
+    def test_borderless_refresh_and_overflow_guard(self):
+        html=(ROOT/'index.html').read_text()
+        self.assertIn('/* Design refresh 2026-12-29', html)
+        self.assertIn('html,body{max-width:100%;overflow-x:clip}', html)
+        # mobile bands go edge to edge and lose their rounded frame
+        self.assertIn('.hero,.toolbar,.notice,.extra{margin-inline:calc(var(--gutter)*-1);border-radius:0}', html)
+        for rule in ('.card{border:0;', '.toolbar{border:0;', '.hero{border:0;', '.notice{border:0;', '.extra{border:0;', '.header{border-bottom:0;', '.footer{border-top:0;'):
+            self.assertIn(rule, html)
+        # every listed site is https and names are unique
+        data=json.loads((ROOT/'data.json').read_text())
+        self.assertEqual(len({x['name'].lower() for x in data}), len(data))
+        en=re.search(r'const descriptionsEN = \[(.*?)\n\];', html, re.S).group(1)
+        self.assertEqual(len([l for l in en.split('\n') if l.strip()]), len(data))
+
     def test_bilingual_texts_match(self):
         html=(ROOT/'index.html').read_text()
         fa=html[html.find('  fa: {'):html.find('  en: {')]
