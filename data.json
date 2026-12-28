@@ -29,7 +29,7 @@
   },
   {
     "name": "UHDPaper",
-    "url": "https://uhdpaper.com",
+    "url": "https://www.uhdpaper.com",
     "description": "دیجیتال‌آرت، انیمه، بازی و مناظر سینمایی.",
     "platform": "دسکتاپ، موبایل",
     "category": "general"
@@ -119,6 +119,20 @@
     "category": "general"
   },
   {
+    "name": "Wallpapers.com",
+    "url": "https://wallpapers.com",
+    "description": "آرشیو بزرگ والپیپر و پس‌زمینه با دسته‌بندی موضوعی برای گوشی، تبلت و دسکتاپ.",
+    "platform": "دسکتاپ، موبایل، تبلت",
+    "category": "general"
+  },
+  {
+    "name": "Backdrops",
+    "url": "https://backdrops.io",
+    "description": "اپلیکیشن اندروید با والپیپرهای اختصاصی تیم Backdrops و آثار کاربران؛ برخی مجموعه‌ها پولی هستند.",
+    "platform": "موبایل",
+    "category": "general"
+  },
+  {
     "name": "Unsplash",
     "url": "https://unsplash.com/wallpapers",
     "description": "عکس‌های طبیعت، معماری و مینیمال؛ برخی تصاویر Unsplash+ پولی هستند.",
@@ -143,6 +157,13 @@
     "name": "picjumbo",
     "url": "https://picjumbo.com",
     "description": "تصاویر عکاسی از سفر، طبیعت و سبک زندگی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Pixabay",
+    "url": "https://pixabay.com/images/search/wallpaper/",
+    "description": "عکس‌ها و تصویرسازی‌های رایگان با مجوز Pixabay برای پس‌زمینه گوشی و دسکتاپ.",
     "platform": "دسکتاپ، موبایل",
     "category": "photo"
   },
@@ -183,16 +204,9 @@
   },
   {
     "name": "Facets",
-    "url": "https://facets.la",
+    "url": "https://www.facets.la",
     "description": "مجموعه آثار هندسی و انتزاعی هنرمند Justin Maller.",
     "platform": "دسکتاپ، موبایل",
-    "category": "minimal"
-  },
-  {
-    "name": "Desktopography",
-    "url": "https://desktopography.net",
-    "description": "پروژه هنری با ترکیب مناظر طبیعی و گرافیک.",
-    "platform": "دسکتاپ",
     "category": "minimal"
   },
   {
@@ -228,6 +242,13 @@
     "url": "https://peapix.com",
     "description": "آرشیو تصاویر روزانه و مجموعه‌های تصویری.",
     "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "Bing Wallpaper",
+    "url": "https://bingwallpaper.microsoft.com",
+    "description": "اپ رسمی مایکروسافت برای ویندوز و مک که هر روز تصویر جدید Bing را پس‌زمینه می‌کند.",
+    "platform": "دسکتاپ",
     "category": "stock"
   },
   {
@@ -315,6 +336,13 @@
     "category": "art"
   },
   {
+    "name": "ESA/Hubble Wallpapers",
+    "url": "https://esahubble.org/images/archive/wallpapers/",
+    "description": "والپیپرهای تلسکوپ هابل از آژانس فضایی اروپا با مجوز Creative Commons.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
     "name": "MoeWalls",
     "url": "https://moewalls.com",
     "description": "والپیپرهای متحرک در سبک انیمه، گیم و فانتزی.",
@@ -347,6 +375,20 @@
     "url": "https://www.desktophut.com",
     "description": "گالری والپیپرهای متحرک با موضوعات مختلف.",
     "platform": "دسکتاپ، موبایل",
+    "category": "live"
+  },
+  {
+    "name": "Wallpaper Engine",
+    "url": "https://store.steampowered.com/app/431960/Wallpaper_Engine/",
+    "description": "نرم‌افزار پولی والپیپر متحرک برای ویندوز با میلیون‌ها طرح رایگان در Steam Workshop.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "live"
+  },
+  {
+    "name": "Lively Wallpaper",
+    "url": "https://livelywallpaper.net",
+    "description": "نرم‌افزار رایگان و متن‌باز والپیپر متحرک برای ویندوز با گالری طرح‌های آماده.",
+    "platform": "دسکتاپ",
     "category": "live"
   }
 ]

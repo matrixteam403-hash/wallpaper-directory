@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 class DirectoryTests(unittest.TestCase):
     def test_data(self):
         data = json.loads((ROOT/'data.json').read_text())
-        self.assertEqual(len(data), 50)
-        self.assertEqual(len({x['url'] for x in data}), 50)
+        self.assertEqual(len(data), 56)
+        self.assertEqual(len({x['url'] for x in data}), 56)
         self.assertEqual({x['category'] for x in data}, {'general','photo','minimal','stock','wide','gaming','art','live'})
         for item in data:
             self.assertTrue(all(item.get(k) for k in ('name','url','description','platform','category')))
