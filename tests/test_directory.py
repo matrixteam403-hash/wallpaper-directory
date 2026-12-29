@@ -15,6 +15,13 @@ class DirectoryTests(unittest.TestCase):
             url=urlparse(item['url'])
             self.assertEqual(url.scheme, 'https')
             self.assertTrue(url.hostname)
+    def test_readme_and_meta_counts_match_data(self):
+        n=len(json.loads((ROOT/'data.json').read_text()))
+        html=(ROOT/'index.html').read_text()
+        readme=(ROOT/'README.md').read_text()
+        self.assertIn(f'directory of {n} wallpaper resources',readme)
+        self.assertIn('۵۰' if n==50 else str(n),html)
+        self.assertEqual(len(re.findall(r'^- ',readme,re.M))>0,True)
     def test_embedded_data_synced(self):
         html=(ROOT/'index.html').read_text()
         data=re.search(r'const DATA = (.*?);\nconst descriptionsEN =',html,re.S).group(1)
