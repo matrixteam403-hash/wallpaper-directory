@@ -348,5 +348,26 @@
     "description": "گالری والپیپرهای متحرک با موضوعات مختلف.",
     "platform": "دسکتاپ، موبایل",
     "category": "live"
+  },
+  {
+    "name": "Wallpapers.com",
+    "url": "https://wallpapers.com",
+    "description": "بیش از ۱.۵ میلیون والپیپر HD، 4K و 8K برای دسکتاپ و موبایل، بدون ثبت‌نام و بدون واترمارک.",
+    "platform": "دسکتاپ، موبایل، تبلت",
+    "category": "general"
+  },
+  {
+    "name": "HDWallpapers.net",
+    "url": "https://hdwallpapers.net",
+    "description": "مجموعه‌ی والپیپر از ۱۰۸۰p تا 4K با دانلود رایگان در رزولوشن‌های رایج برای لپ‌تاپ و گوشی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
+    "name": "Bing Wallpaper Gallery",
+    "url": "https://bing.gifposter.com",
+    "description": "آرشیو روزانه‌ی تصاویر صفحه‌ی اصلی Bing، به‌روز می‌شود و مناسب والپیپر عکاسی است.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
   }
 ]

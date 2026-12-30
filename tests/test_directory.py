@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 class DirectoryTests(unittest.TestCase):
     def test_data(self):
         data = json.loads((ROOT/'data.json').read_text())
-        self.assertEqual(len(data), 50)
-        self.assertEqual(len({x['url'] for x in data}), 50)
+        self.assertEqual(len(data), 53)
+        self.assertEqual(len({x['url'] for x in data}), 53)
         self.assertEqual({x['category'] for x in data}, {'general','photo','minimal','stock','wide','gaming','art','live'})
         for item in data:
             self.assertTrue(all(item.get(k) for k in ('name','url','description','platform','category')))
@@ -20,7 +20,7 @@ class DirectoryTests(unittest.TestCase):
         html=(ROOT/'index.html').read_text()
         readme=(ROOT/'README.md').read_text()
         self.assertIn(f'directory of {n} wallpaper resources',readme)
-        self.assertIn('۵۰' if n==50 else str(n),html)
+        self.assertIn('۵۳' if n==53 else str(n),html)
         self.assertEqual(len(re.findall(r'^- ',readme,re.M))>0,True)
     def test_embedded_data_synced(self):
         html=(ROOT/'index.html').read_text()
