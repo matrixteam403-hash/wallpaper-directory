@@ -7,14 +7,23 @@ ROOT = Path(__file__).resolve().parent.parent
 class DirectoryTests(unittest.TestCase):
     def test_data(self):
         data = json.loads((ROOT/'data.json').read_text())
-        self.assertEqual(len(data), 87)
-        self.assertEqual(len({x["url"] for x in data}), 87)
+        self.assertEqual(len(data), 89)
+        self.assertEqual(len({x["url"] for x in data}), 89)
         self.assertEqual({x['category'] for x in data}, {'general','photo','minimal','stock','wide','gaming','art','live'})
         for item in data:
             self.assertTrue(all(item.get(k) for k in ('name','url','description','platform','category')))
             url=urlparse(item['url'])
             self.assertEqual(url.scheme, 'https')
             self.assertTrue(url.hostname)
+    def test_readme_and_meta_counts_match_data(self):
+        n=len(json.loads((ROOT/'data.json').read_text()))
+        html=(ROOT/'index.html').read_text()
+        readme=(ROOT/'README.md').read_text()
+        self.assertIn(f'directory of {n} wallpaper resources',readme)
+        fa=str(n).translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
+        self.assertIn(f'>{fa}<',html)
+        self.assertIn(f'directory of {n} wallpaper sites',html)
+        self.assertEqual(len(re.findall(r'^- ',readme,re.M))>0,True)
     def test_embedded_data_synced(self):
         html=(ROOT/'index.html').read_text()
         data=re.search(r'const DATA = (.*?);\nconst descriptionsEN =',html,re.S).group(1)

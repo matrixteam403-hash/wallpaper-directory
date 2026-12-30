@@ -154,6 +154,13 @@
     "category": "general"
   },
   {
+    "name": "HDWallpapers.net",
+    "url": "https://hdwallpapers.net",
+    "description": "مجموعه‌ی والپیپر از ۱۰۸۰p تا 4K با دانلود رایگان در رزولوشن‌های رایج برای لپ‌تاپ و گوشی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general"
+  },
+  {
     "name": "Unsplash",
     "url": "https://unsplash.com/wallpapers",
     "description": "عکس‌های طبیعت، معماری و مینیمال؛ برخی تصاویر Unsplash+ پولی هستند.",
@@ -227,6 +234,13 @@
     "name": "Wikimedia Commons POTD",
     "url": "https://commons.wikimedia.org/wiki/Commons:Picture_of_the_day",
     "description": "عکس منتخب روز ویکی‌مدیا کامنز با مجوز آزاد و آرشیو چندساله.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Bing Wallpaper Gallery",
+    "url": "https://bing.gifposter.com",
+    "description": "آرشیو روزانه‌ی تصاویر صفحه‌ی اصلی Bing، به‌روز می‌شود و مناسب والپیپر عکاسی است.",
     "platform": "دسکتاپ، موبایل",
     "category": "photo"
   },
