@@ -29,7 +29,7 @@
   },
   {
     "name": "UHDPaper",
-    "url": "https://uhdpaper.com",
+    "url": "https://www.uhdpaper.com",
     "description": "دیجیتال‌آرت، انیمه، بازی و مناظر سینمایی.",
     "platform": "دسکتاپ، موبایل",
     "category": "general"
@@ -119,6 +119,41 @@
     "category": "general"
   },
   {
+    "name": "Wallpapers.com",
+    "url": "https://wallpapers.com",
+    "description": "آرشیو بزرگ والپیپر و پس‌زمینه با دسته‌بندی موضوعی برای گوشی، تبلت و دسکتاپ.",
+    "platform": "دسکتاپ، موبایل، تبلت",
+    "category": "general"
+  },
+  {
+    "name": "Backdrops",
+    "url": "https://backdrops.io",
+    "description": "اپلیکیشن اندروید با والپیپرهای اختصاصی تیم Backdrops و آثار کاربران؛ برخی مجموعه‌ها پولی هستند.",
+    "platform": "موبایل",
+    "category": "general"
+  },
+  {
+    "name": "Walli",
+    "url": "https://walliapp.com",
+    "description": "والپیپرهای هنری گوشی از هنرمندان مستقل؛ با بخش متحرک، دوتایی و تغییر بر اساس ساعت روز.",
+    "platform": "موبایل",
+    "category": "general"
+  },
+  {
+    "name": "dharmx/walls",
+    "url": "https://github.com/dharmx/walls",
+    "description": "یکی از پرستاره‌ترین مجموعه‌های والپیپر گیت‌هاب؛ صدها تصویر دسته‌بندی‌شده در پوشه‌های موضوعی.",
+    "platform": "دسکتاپ",
+    "category": "general"
+  },
+  {
+    "name": "makccr/wallpapers",
+    "url": "https://github.com/makccr/wallpapers",
+    "description": "مخزن گیت‌هاب با والپیپرهای عمدتاً 4K و بالاتر در دسته‌های طبیعت، فضا، شهر و هنر.",
+    "platform": "دسکتاپ، اولتراواید",
+    "category": "general"
+  },
+  {
     "name": "Unsplash",
     "url": "https://unsplash.com/wallpapers",
     "description": "عکس‌های طبیعت، معماری و مینیمال؛ برخی تصاویر Unsplash+ پولی هستند.",
@@ -143,6 +178,55 @@
     "name": "picjumbo",
     "url": "https://picjumbo.com",
     "description": "تصاویر عکاسی از سفر، طبیعت و سبک زندگی.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Pixabay",
+    "url": "https://pixabay.com/images/search/wallpaper/",
+    "description": "عکس‌ها و تصویرسازی‌های رایگان با مجوز Pixabay برای پس‌زمینه گوشی و دسکتاپ.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Burst by Shopify",
+    "url": "https://www.shopify.com/stock-photos/wallpapers",
+    "description": "بیش از ۵۰۰ عکس والپیپر رایگان و باکیفیت از بانک تصویر Burst شاپیفای.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Life of Pix",
+    "url": "https://www.lifeofpix.com",
+    "description": "عکس‌های رایگان با وضوح بالا از عکاسان حرفه‌ای، بدون نیاز به ثبت‌نام.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Gratisography",
+    "url": "https://gratisography.com",
+    "description": "عکس‌های رایگان، خلاقانه و متفاوت برای پس‌زمینه‌هایی که شبیه عکس‌های استوک معمولی نیستند.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Kaboompics",
+    "url": "https://kaboompics.com",
+    "description": "عکس‌های رایگان با پالت رنگ هر تصویر؛ مناسب پس‌زمینه‌های هماهنگ و آرام.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Nat Geo Photo of the Day",
+    "url": "https://www.nationalgeographic.com/photo-of-the-day",
+    "description": "عکس منتخب روز نشنال جئوگرافیک؛ طبیعت، حیات‌وحش و سفر با کیفیت مستند.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo"
+  },
+  {
+    "name": "Wikimedia Commons POTD",
+    "url": "https://commons.wikimedia.org/wiki/Commons:Picture_of_the_day",
+    "description": "عکس منتخب روز ویکی‌مدیا کامنز با مجوز آزاد و آرشیو چندساله.",
     "platform": "دسکتاپ، موبایل",
     "category": "photo"
   },
@@ -183,15 +267,36 @@
   },
   {
     "name": "Facets",
-    "url": "https://facets.la",
+    "url": "https://www.facets.la",
     "description": "مجموعه آثار هندسی و انتزاعی هنرمند Justin Maller.",
     "platform": "دسکتاپ، موبایل",
     "category": "minimal"
   },
   {
-    "name": "Desktopography",
-    "url": "https://desktopography.net",
-    "description": "پروژه هنری با ترکیب مناظر طبیعی و گرافیک.",
+    "name": "Aesthetic Wallpapers",
+    "url": "https://github.com/D3Ext/aesthetic-wallpapers",
+    "description": "مجموعه متن‌باز والپیپرهای زیبا و مینیمال در گیت‌هاب با مجوز MIT.",
+    "platform": "دسکتاپ",
+    "category": "minimal"
+  },
+  {
+    "name": "Nordic Wallpapers",
+    "url": "https://github.com/linuxdotexe/nordic-wallpapers",
+    "description": "والپیپرهای هماهنگ با پالت رنگ Nord برای دسکتاپ‌های مینیمال و لینوکسی.",
+    "platform": "دسکتاپ",
+    "category": "minimal"
+  },
+  {
+    "name": "Catppuccin Mocha Walls",
+    "url": "https://github.com/orangci/walls-catppuccin-mocha",
+    "description": "مجموعه بزرگ والپیپر با پالت رنگ Catppuccin Mocha در گیت‌هاب.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "minimal"
+  },
+  {
+    "name": "Gruvbox Wallpapers",
+    "url": "https://github.com/AngelJumbo/gruvbox-wallpapers",
+    "description": "والپیپرهای گرم و رترو با پالت رنگ Gruvbox؛ دسته‌بندی‌شده و به‌روز.",
     "platform": "دسکتاپ",
     "category": "minimal"
   },
@@ -231,6 +336,48 @@
     "category": "stock"
   },
   {
+    "name": "Bing Wallpaper",
+    "url": "https://bingwallpaper.microsoft.com",
+    "description": "اپ رسمی مایکروسافت برای ویندوز و مک که هر روز تصویر جدید Bing را پس‌زمینه می‌کند.",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
+    "name": "elementary OS Wallpapers",
+    "url": "https://github.com/elementary/wallpapers",
+    "description": "والپیپرهای رسمی سیستم‌عامل elementary OS؛ عکس‌های طبیعت با مجوز آزاد.",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
+    "name": "Pop!_OS Wallpapers",
+    "url": "https://github.com/pop-os/wallpapers",
+    "description": "والپیپرهای رسمی Pop!_OS از System76؛ فضا، طبیعت و طرح‌های گرافیکی.",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
+    "name": "Fedora Wallpapers",
+    "url": "https://fedoraproject.org/wiki/Wallpapers",
+    "description": "والپیپرهای رسمی و منتخب هر نسخه فدورا، از نسخه‌های قدیمی تا جدیدترین.",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
+    "name": "KDE Plasma Wallpapers",
+    "url": "https://github.com/KDE/plasma-workspace-wallpapers",
+    "description": "والپیپرهای رسمی محیط دسکتاپ KDE Plasma (مخزن آینه رسمی KDE در گیت‌هاب).",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock"
+  },
+  {
+    "name": "GNOME Backgrounds",
+    "url": "https://github.com/GNOME/gnome-backgrounds",
+    "description": "پس‌زمینه‌های رسمی GNOME با نسخه روشن و تیره (آینه رسمی مخزن GitLab گنوم).",
+    "platform": "دسکتاپ",
+    "category": "stock"
+  },
+  {
     "name": "Ultra Wide Wallpapers",
     "url": "https://ultrawidewallpapers.net",
     "description": "مجموعه مخصوص نمایشگرهای عریض و فوق‌عریض.",
@@ -242,6 +389,20 @@
     "url": "https://www.dualmonitorbackgrounds.com",
     "description": "والپیپرهای عریض برای چیدمان دو مانیتور.",
     "platform": "دو مانیتوره",
+    "category": "wide"
+  },
+  {
+    "name": "WallpapersWide",
+    "url": "https://wallpaperswide.com",
+    "description": "بیش از ۳۰ هزار والپیپر UHD منتخب برای نمایشگرهای واید، اولتراواید و چندمانیتوره.",
+    "platform": "اولتراواید، دسکتاپ، موبایل",
+    "category": "wide"
+  },
+  {
+    "name": "WallpaperFusion",
+    "url": "https://www.wallpaperfusion.com",
+    "description": "والپیپرهای چندمانیتوره و پانوراما از سازندگان DisplayFusion؛ با فیلتر تعداد صفحه.",
+    "platform": "دو مانیتوره، اولتراواید",
     "category": "wide"
   },
   {
@@ -270,6 +431,20 @@
     "url": "https://www.wsupercars.com/wallpapers/",
     "description": "تصاویر خودروها، سوپراسپرت‌ها و طرح‌های مفهومی.",
     "platform": "دسکتاپ، موبایل، اولتراواید",
+    "category": "gaming"
+  },
+  {
+    "name": "Zerochan",
+    "url": "https://www.zerochan.net",
+    "description": "آرشیو بزرگ تصاویر انیمه با برچسب‌گذاری دقیق شخصیت و سری؛ مناسب والپیپر.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "gaming"
+  },
+  {
+    "name": "pixiv",
+    "url": "https://www.pixiv.net/en/",
+    "description": "بزرگ‌ترین جامعه آنلاین تصویرسازان انیمه و مانگا؛ هنر اصلی از خود هنرمندان.",
+    "platform": "دسکتاپ، موبایل",
     "category": "gaming"
   },
   {
@@ -315,6 +490,55 @@
     "category": "art"
   },
   {
+    "name": "ESA/Hubble Wallpapers",
+    "url": "https://esahubble.org/images/archive/wallpapers/",
+    "description": "والپیپرهای تلسکوپ هابل از آژانس فضایی اروپا با مجوز Creative Commons.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "NASA APOD",
+    "url": "https://apod.nasa.gov/apod/",
+    "description": "تصویر نجومی روز ناسا با توضیح یک ستاره‌شناس؛ آرشیو از سال ۱۹۹۵.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "NOIRLab Images",
+    "url": "https://noirlab.edu/public/images/",
+    "description": "تصاویر رصدخانه‌های NOIRLab از کهکشان‌ها و سحابی‌ها با کیفیت بالا و مجوز آزاد.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "NASA JPL Images",
+    "url": "https://www.jpl.nasa.gov/images/",
+    "description": "گالری تصاویر آزمایشگاه پیشرانش جت ناسا؛ مریخ، سیارات و فضاپیماها.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "Rijksmuseum",
+    "url": "https://www.rijksmuseum.nl/en",
+    "description": "آثار نقاشی کلاسیک هلند با وضوح بالا؛ بسیاری از تصاویر برای دانلود آزادند.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "Lexica",
+    "url": "https://lexica.art",
+    "description": "گالری و موتور جست‌وجوی تصاویر ساخته‌شده با هوش مصنوعی به همراه پرامپت.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
+    "name": "PromptHero",
+    "url": "https://prompthero.com",
+    "description": "گالری تصاویر هوش مصنوعی (Midjourney، Stable Diffusion و…) با پرامپت هر تصویر.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art"
+  },
+  {
     "name": "MoeWalls",
     "url": "https://moewalls.com",
     "description": "والپیپرهای متحرک در سبک انیمه، گیم و فانتزی.",
@@ -346,6 +570,41 @@
     "name": "DesktopHut",
     "url": "https://www.desktophut.com",
     "description": "گالری والپیپرهای متحرک با موضوعات مختلف.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "live"
+  },
+  {
+    "name": "Wallpaper Engine",
+    "url": "https://store.steampowered.com/app/431960/Wallpaper_Engine/",
+    "description": "نرم‌افزار پولی والپیپر متحرک برای ویندوز با میلیون‌ها طرح رایگان در Steam Workshop.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "live"
+  },
+  {
+    "name": "Lively Wallpaper",
+    "url": "https://livelywallpaper.net",
+    "description": "نرم‌افزار رایگان و متن‌باز والپیپر متحرک برای ویندوز با گالری طرح‌های آماده.",
+    "platform": "دسکتاپ",
+    "category": "live"
+  },
+  {
+    "name": "WinDynamicDesktop",
+    "url": "https://github.com/t1m0thyj/WinDynamicDesktop",
+    "description": "برنامه رایگان و متن‌باز ویندوز که والپیپر را مثل macOS با ساعت روز عوض می‌کند.",
+    "platform": "دسکتاپ",
+    "category": "live"
+  },
+  {
+    "name": "Plash",
+    "url": "https://sindresorhus.com/plash",
+    "description": "برنامه مک برای قرار دادن هر وب‌سایت به‌عنوان والپیپر زنده دسکتاپ.",
+    "platform": "دسکتاپ",
+    "category": "live"
+  },
+  {
+    "name": "24 Hour Wallpaper",
+    "url": "https://24hourwallpaper.com",
+    "description": "والپیپرهای پویای هماهنگ با طلوع و غروب خورشید برای مک، ویندوز و آیفون.",
     "platform": "دسکتاپ، موبایل",
     "category": "live"
   }
