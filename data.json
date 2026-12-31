@@ -161,6 +161,62 @@
     "category": "general"
   },
   {
+    "name": "WallpapersDen",
+    "url": "https://wallpapersden.com",
+    "description": "والپیپرهای 4K تا 8K برای دسکتاپ، گوشی و تبلت با انتخاب رزولوشن هنگام دانلود.",
+    "platform": "دسکتاپ، موبایل، تبلت",
+    "category": "general",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "WallpaperSafari",
+    "url": "https://wallpapersafari.com",
+    "description": "آرشیو موضوعی والپیپر به‌همراه ابزار ساخت والپیپر با هوش مصنوعی.",
+    "platform": "دسکتاپ، موبایل، تبلت",
+    "category": "general",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "WallpaperSet",
+    "url": "https://wallpaperset.com",
+    "description": "مجموعه‌های موضوعی والپیپر گوشی و دسکتاپ؛ دانلود رایگان و بدون ثبت‌نام.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "general",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "10wallpaper",
+    "url": "https://www.10wallpaper.com",
+    "description": "آلبوم‌های والپیپر 4K و 5K، به‌همراه انتخاب‌های روزانه، والپیپر بینگ و والپیپر تقویم.",
+    "platform": "دسکتاپ، موبایل، تبلت",
+    "category": "general",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Desktop Nexus",
+    "url": "https://www.desktopnexus.com",
+    "description": "جامعه‌ی قدیمی آپلود والپیپر با نزدیک به دو میلیون تصویر دسته‌بندی‌شده.",
+    "platform": "دسکتاپ",
+    "category": "general",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "mylinuxforwork/wallpaper",
+    "url": "https://github.com/mylinuxforwork/wallpaper",
+    "description": "مجموعه‌ی والپیپر پروژه‌ی My Linux for Work (ML4W) که با همه‌ی محیط‌های دسکتاپ جور است.",
+    "platform": "دسکتاپ",
+    "category": "general",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "JaKooLit/Wallpaper-Bank",
+    "url": "https://github.com/JaKooLit/Wallpaper-Bank",
+    "description": "بانک والپیپرهای اضافه که همراه اسکریپت‌های Hyprland از JaKooLit ارائه می‌شود.",
+    "platform": "دسکتاپ",
+    "category": "general",
+    "added": "2026-12-31"
+  },
+  {
     "name": "Unsplash",
     "url": "https://unsplash.com/wallpapers",
     "description": "عکس‌های طبیعت، معماری و مینیمال؛ برخی تصاویر Unsplash+ پولی هستند.",
@@ -245,11 +301,28 @@
     "category": "photo"
   },
   {
-    "name": "Simple Desktops",
-    "url": "https://simpledesktops.com",
-    "description": "آثار مینیمال و هندسی برای محیط کار خلوت.",
-    "platform": "دسکتاپ",
-    "category": "minimal"
+    "name": "ISO Republic",
+    "url": "https://isorepublic.com",
+    "description": "بیش از ۷۰۰۰ عکس و ویدئوی رایگان با کیفیت بالا برای استفاده‌ی شخصی و تجاری.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Negative Space",
+    "url": "https://negativespace.co",
+    "description": "عکس‌های رایگان با کیفیت بالا و مجوز CC0، بدون نیاز به ذکر منبع.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Skitterphoto",
+    "url": "https://skitterphoto.com",
+    "description": "عکس‌های دامنه‌ی عمومی (Public Domain)، دانلود رایگان و بدون ورود به حساب.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "photo",
+    "added": "2026-12-31"
   },
   {
     "name": "WallWidgy",
@@ -313,6 +386,14 @@
     "description": "والپیپرهای گرم و رترو با پالت رنگ Gruvbox؛ دسته‌بندی‌شده و به‌روز.",
     "platform": "دسکتاپ",
     "category": "minimal"
+  },
+  {
+    "name": "Rosé Pine Wallpapers",
+    "url": "https://github.com/rose-pine/wallpapers",
+    "description": "والپیپرهای الهام‌گرفته از پالت رنگی Rosé Pine با مجوز CC0.",
+    "platform": "دسکتاپ",
+    "category": "minimal",
+    "added": "2026-12-31"
   },
   {
     "name": "PhWalls",
@@ -390,6 +471,14 @@
     "description": "پس‌زمینه‌های رسمی GNOME با نسخه روشن و تیره (آینه رسمی مخزن GitLab گنوم).",
     "platform": "دسکتاپ",
     "category": "stock"
+  },
+  {
+    "name": "Windows Spotlight Images",
+    "url": "https://windows10spotlight.com",
+    "description": "آرشیو روزانه‌ی تصاویر باکیفیت صفحه‌ی قفل Windows Spotlight.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "stock",
+    "added": "2026-12-31"
   },
   {
     "name": "Ultra Wide Wallpapers",
@@ -553,6 +642,22 @@
     "category": "art"
   },
   {
+    "name": "WikiArt",
+    "url": "https://www.wikiart.org",
+    "description": "دانشنامه‌ی هنرهای تجسمی با آرشیو قابل جست‌وجوی نقاشی‌ها بر اساس هنرمند، سبک و ژانر.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Cleveland Museum of Art",
+    "url": "https://www.clevelandart.org/open-access",
+    "description": "دسترسی آزاد به تصاویر آثار دامنه‌ی عمومی موزه برای دانلود و استفاده‌ی دوباره.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art",
+    "added": "2026-12-31"
+  },
+  {
     "name": "MoeWalls",
     "url": "https://moewalls.com",
     "description": "والپیپرهای متحرک در سبک انیمه، گیم و فانتزی.",
@@ -621,5 +726,29 @@
     "description": "والپیپرهای پویای هماهنگ با طلوع و غروب خورشید برای مک، ویندوز و آیفون.",
     "platform": "دسکتاپ، موبایل",
     "category": "live"
+  },
+  {
+    "name": "Muzei",
+    "url": "https://github.com/muzei/muzei",
+    "description": "والپیپر زنده‌ی متن‌باز اندروید که صفحه‌ی اصلی را هر روز با یک اثر هنری مشهور تازه می‌کند.",
+    "platform": "موبایل",
+    "category": "live",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Paperize",
+    "url": "https://github.com/Anthonyy232/Paperize",
+    "description": "تعویض‌کننده‌ی متن‌باز والپیپر اندروید؛ آلبوم‌های خودتان را با زمان‌بندی روی صفحه‌ی اصلی و قفل می‌چرخاند.",
+    "platform": "موبایل",
+    "category": "live",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Hidamari",
+    "url": "https://github.com/jeffshee/hidamari",
+    "description": "برنامه‌ی متن‌باز والپیپر ویدئویی برای لینوکس، نوشته‌شده با پایتون.",
+    "platform": "دسکتاپ",
+    "category": "live",
+    "added": "2026-12-31"
   }
 ]

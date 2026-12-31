@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 class DirectoryTests(unittest.TestCase):
     def test_data(self):
         data = json.loads((ROOT/'data.json').read_text())
-        self.assertEqual(len(data), 89)
-        self.assertEqual(len({x["url"] for x in data}), 89)
+        self.assertEqual(len(data), 105)
+        self.assertEqual(len({x["url"] for x in data}), 105)
         self.assertEqual({x['category'] for x in data}, {'general','photo','minimal','stock','wide','gaming','art','live'})
         for item in data:
             self.assertTrue(all(item.get(k) for k in ('name','url','description','platform','category')))
@@ -140,7 +140,7 @@ class DirectoryTests(unittest.TestCase):
         for key in ('URL_KEYS', 'readUrlState', 'syncUrl', 'applyUrlState', "addEventListener('popstate', applyUrlState)"):
             self.assertIn(key, html)
         self.assertIn("history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash)", html)
-        self.assertEqual(html.count('  syncUrl();'), 6)
+        self.assertEqual(html.count('  syncUrl();'), 7)
         # filter chips follow the visual direction in RTL
         self.assertIn("if (e.key === 'ArrowRight') next = chips[rtl ? i - 1 : i + 1];", html)
         self.assertIn("else if (e.key === 'ArrowLeft') next = chips[rtl ? i + 1 : i - 1];", html)
@@ -198,6 +198,30 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(len({x['name'].lower() for x in data}), len(data))
         en=re.search(r'const descriptionsEN = \[(.*?)\n\];', html, re.S).group(1)
         self.assertEqual(len([l for l in en.split('\n') if l.strip()]), len(data))
+
+    def test_device_filter_and_new_badge(self):
+        html=(ROOT/'index.html').read_text()
+        data=json.loads((ROOT/'data.json').read_text())
+        # device / screen filter: a select, persisted in localStorage and the URL
+        self.assertIn('<select id="device"', html)
+        for v in ('all','desktop','mobile','tablet','ultrawide','dual'):
+            self.assertIn(f'<option value="{v}"', html)
+        self.assertIn("const URL_KEYS = ['q', 'cat', 'sort', 'health', 'device'];", html)
+        self.assertIn('&& fitsDevice(x));', html)
+        self.assertIn("localStorage.setItem('wallgallery-device', device)", html)
+        # every platform word in the data is one the device filter knows
+        words={p.strip() for x in data for p in x['platform'].split('،')}
+        self.assertLessEqual(words,{'دسکتاپ','موبایل','تبلت','اولتراواید','دو مانیتوره'})
+        # newest sort and "New" badge, driven by an ISO "added" date
+        self.assertIn('<option value="newest"', html)
+        self.assertIn("'newest'];", html)
+        self.assertIn('class="badge new"', html)
+        added=[x for x in data if 'added' in x]
+        self.assertGreaterEqual(len(added),10)
+        for x in added: self.assertRegex(x['added'], r'^\d{4}-\d{2}-\d{2}$')
+        # dead entry removed, still-listed outage marked
+        self.assertFalse(any('simpledesktops.com' in x['url'] for x in data))
+        self.assertNotIn('simpledesktops.com', html.split('const DOWN = {')[1].split('};')[0])
 
     def test_bilingual_texts_match(self):
         html=(ROOT/'index.html').read_text()
