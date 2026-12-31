@@ -750,5 +750,45 @@
     "platform": "دسکتاپ",
     "category": "live",
     "added": "2026-12-31"
+  },
+  {
+    "name": "Artvee",
+    "url": "https://www.artvee.com",
+    "description": "آرشیو آثار هنری کلاسیک در مالکیت عمومی با دانلود رایگان تصاویر پرکیفیت.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "NASA Visible Earth",
+    "url": "https://visibleearth.nasa.gov",
+    "description": "تصاویر ماهواره‌ای ناسا از زمین، ابرها و اقیانوس‌ها با رزولوشن بالا.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Library of Congress Free to Use",
+    "url": "https://www.loc.gov/free-to-use/",
+    "description": "مجموعه‌های دیجیتال کتابخانه‌ی کنگره، شامل عکس و نقشه‌ی تاریخی با استفاده‌ی آزاد.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Europeana",
+    "url": "https://www.europeana.eu",
+    "description": "پورتال میراث فرهنگی اروپا با میلیون‌ها اثر هنری و عکس از موزه‌ها و آرشیوها.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art",
+    "added": "2026-12-31"
+  },
+  {
+    "name": "Google Arts & Culture",
+    "url": "https://artsandculture.google.com",
+    "description": "آثار هنری موزه‌های جهان با نمایش بسیار دقیق؛ مناسب پس‌زمینه‌های هنری.",
+    "platform": "دسکتاپ، موبایل",
+    "category": "art",
+    "added": "2026-12-31"
   }
 ]
