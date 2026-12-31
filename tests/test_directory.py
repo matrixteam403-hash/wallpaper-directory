@@ -15,6 +15,19 @@ class DirectoryTests(unittest.TestCase):
             url=urlparse(item['url'])
             self.assertEqual(url.scheme, 'https')
             self.assertTrue(url.hostname)
+    def test_names_unique_and_trimmed(self):
+        data = json.loads((ROOT/'data.json').read_text())
+        names = [x['name'].strip().lower() for x in data]
+        self.assertEqual(len(names), len(set(names)))
+        for item in data:
+            self.assertEqual(item['name'], item['name'].strip())
+            self.assertEqual(item['description'], item['description'].strip())
+    def test_page_accessibility_basics(self):
+        html = (ROOT/'index.html').read_text()
+        self.assertIn('<html lang="fa" dir="rtl">', html)
+        self.assertIn('viewport-fit=cover', html)
+        for tag in re.findall(r'<img\b[^>]*>', html):
+            self.assertIn('alt=', tag)
     def test_readme_and_meta_counts_match_data(self):
         n=len(json.loads((ROOT/'data.json').read_text()))
         html=(ROOT/'index.html').read_text()
