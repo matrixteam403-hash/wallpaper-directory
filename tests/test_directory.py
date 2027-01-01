@@ -244,4 +244,11 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(keys(fa),keys(en))
         self.assertIn('dir="rtl"', html.split('<body')[0])
 
+    def test_images_have_alt_and_external_links_are_safe(self):
+        html=(ROOT/'index.html').read_text(encoding='utf-8')
+        for tag in re.findall(r'<img\b[^>]*>',html):
+            self.assertIn('alt=',tag,tag[:80])
+        for tag in re.findall(r'<a\b[^>]*target="_blank"[^>]*>',html):
+            self.assertIn('noopener',tag,tag[:80])
+
 if __name__=='__main__': unittest.main()
